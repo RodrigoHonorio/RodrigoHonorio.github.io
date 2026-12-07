@@ -216,6 +216,21 @@
   .edu-item p{color:var(--muted); font-size:.93rem; margin-top:2px}
   .progress{height:9px; background:var(--surface-2); border:1px solid var(--line); border-radius:99px; overflow:hidden; margin-top:10px; max-width:340px}
   .progress i{display:block; height:100%; width:80%; background:var(--teal); border-radius:99px}
+  .alura-card{margin-top:18px}
+  .alura-card > h3{font-size:1.15rem; margin-bottom:4px}
+  .alura-card > p{color:var(--muted); font-size:.93rem}
+  .alura-group{margin-top:20px}
+  .alura-group h4{font-family:"Sora",sans-serif; font-size:.92rem; text-transform:uppercase; letter-spacing:.08em; color:var(--teal-strong); margin:0 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px}
+  .alura-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+  @media (max-width:720px){ .alura-list{grid-template-columns:1fr} }
+  .alura-list li{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.92rem}
+  .alura-list li:last-child{border-bottom:none}
+  .alura-list a{font-weight:700; color:var(--ink); text-decoration:none}
+  .alura-list a:hover{color:var(--teal-strong); text-decoration:underline}
+  .alura-date{font-family:"JetBrains Mono",monospace; font-size:.78rem; color:var(--muted); font-weight:600; white-space:nowrap}
+  .alura-cols{display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+  @media (max-width:720px){ .alura-cols{grid-template-columns:1fr} }
+  .alura-cols .alura-list{grid-template-columns:1fr}
 
   /* MAKER */
   .maker{background:var(--navy); color:#eef3f8; border-radius:24px; padding:34px; display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:center}
@@ -548,6 +563,53 @@
         </div></div>
       </div>
     </div>
+    <div class="card alura-card reveal">
+      <h3>Alura — Professional Courses, Brazil (26 courses)</h3>
+      <p>Completed online professional courses. Each course title links to its Alura certificate.</p>
+      <div class="alura-group">
+        <h4>Java (20 courses)</h4>
+        <ul class="alura-list">
+          <li><a href="https://cursos.alura.com.br/certificate/8dc8ed21-1f3d-474d-9085-a62f89e9cd51" target="_blank" rel="noopener">Java: Working with Lists and Data Collections</a><span class="alura-date">Nov 2023</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/5c39f978-c914-4b45-9c66-5f2ac5974c44" target="_blank" rel="noopener">Java: Creating Your First Application</a><span class="alura-date">Nov 2023</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/b9fe0ed4-80c0-4d61-8325-66a6cefc3aa2" target="_blank" rel="noopener">HTTP: Understanding the Web Under the Hood</a><span class="alura-date">Jan 2023</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/c807da61-5c6f-46f3-9729-04b05af3b840" target="_blank" rel="noopener">Java and JPA: Advanced Queries, Performance and Complex Models</a><span class="alura-date">Dec 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/bcd5ba0f-467d-486b-89b6-6d95345512fc" target="_blank" rel="noopener">Persistence with JPA: Hibernate</a><span class="alura-date">Dec 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/ebb6133b-3512-412f-a335-feba12361de5" target="_blank" rel="noopener">Java and JDBC: Working with a Database</a><span class="alura-date">Dec 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/7e55a21a-2936-4ccf-8363-d18fee822a25" target="_blank" rel="noopener">Maven: Dependency Management and Building Java Applications</a><span class="alura-date">Dec 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/5309ae1c-1975-476b-a65b-45fdec6fe1d4" target="_blank" rel="noopener">Java Servlet: Java Web Programming</a><span class="alura-date">Nov 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/0528eaf9-e021-4e92-8441-77586db3c941" target="_blank" rel="noopener">Java Servlet: Authentication, Authorisation and the MVC Pattern</a><span class="alura-date">Nov 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/57bfac49-b3ec-4deb-b82b-c4c915108cd4" target="_blank" rel="noopener">Git and GitHub: Controlling and Sharing Your Code</a><span class="alura-date">Nov 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/a17f69df-7bed-4c21-8eb8-ba1618c104c1" target="_blank" rel="noopener">Java 8: Discovering What&#8217;s New in This Version</a><span class="alura-date">Oct 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/e5e7f412-7bc1-427b-97ec-7a5ff5bdb021" target="_blank" rel="noopener">TDD and Java: Automated Testing with JUnit</a><span class="alura-date">Oct 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/4001ab4e-9769-4b01-81b0-d24d95ebbd46" target="_blank" rel="noopener">Java Collections: Mastering Lists, Sets and Maps</a><span class="alura-date">Oct 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/a78fe152-6b87-4143-a8ff-3a09f46489bf" target="_blank" rel="noopener">Java and java.io: Streams, Readers and Writers</a><span class="alura-date">Oct 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/6d51cdcd-7b3f-4971-af71-70351c48ccac" target="_blank" rel="noopener">Java Exceptions: Learning to Create, Throw and Handle Exceptions</a><span class="alura-date">Sep 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/13f030fd-ebc9-4e9c-be61-7fbdbc454c18" target="_blank" rel="noopener">Java and java.lang: Programming with the Object and String Classes</a><span class="alura-date">Sep 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/6e510a20-3de8-4b96-a15f-df28a4c2b3ab" target="_blank" rel="noopener">Java Polymorphism: Understanding Inheritance and Interfaces</a><span class="alura-date">Sep 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/a070cc58-6c67-459b-b830-933c81174daf" target="_blank" rel="noopener">Java and java.util: Collections, Wrappers and Lambda Expressions</a><span class="alura-date">Sep 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/0b35885b-68c9-4d19-8761-c7b13209de51" target="_blank" rel="noopener">Java OOP: Understanding Object Orientation</a><span class="alura-date">Aug 2022</span></li>
+          <li><a href="https://cursos.alura.com.br/certificate/5b5b877a-adda-40a1-8c15-1171169d776d" target="_blank" rel="noopener">Java JRE and JDK: Compiling and Running Your Program</a><span class="alura-date">Aug 2022</span></li>
+        </ul>
+      </div>
+      <div class="alura-cols">
+        <div class="alura-group">
+          <h4>Spring Boot (3 courses)</h4>
+          <ul class="alura-list">
+            <li><a href="https://cursos.alura.com.br/certificate/77486820-8c23-43e0-af9b-e27ee84206bb" target="_blank" rel="noopener">Spring Boot 3: Documenting, Testing and Preparing an API for Deployment</a><span class="alura-date">Apr 2023</span></li>
+            <li><a href="https://cursos.alura.com.br/certificate/c6ccc6d7-bd05-4e64-bccf-876333ef2ff7" target="_blank" rel="noopener">Spring Boot 3: Applying Best Practices and Securing a REST API</a><span class="alura-date">Jan 2023</span></li>
+            <li><a href="https://cursos.alura.com.br/certificate/012beebe-7d1d-4414-a5af-dff701133260" target="_blank" rel="noopener">Spring Boot 3: Developing a REST API in Java</a><span class="alura-date">Dec 2022</span></li>
+          </ul>
+        </div>
+        <div class="alura-group">
+          <h4>Other (3 courses)</h4>
+          <ul class="alura-list">
+            <li><a href="https://cursos.alura.com.br/certificate/abb13ff8-ecc4-4557-a170-a1b0f02dcd61" target="_blank" rel="noopener">Machine Learning: Classification with SKLearn</a><span class="alura-date">Oct 2025</span></li>
+            <li><a href="https://cursos.alura.com.br/certificate/3ea56856-a4f7-42c0-ae88-d07ae481a430" target="_blank" rel="noopener">Android with Kotlin: Building an App</a><span class="alura-date">Dec 2024</span></li>
+            <li><a href="https://cursos.alura.com.br/certificate/681c57a5-9436-471f-a925-9c0e88f9d3b2" target="_blank" rel="noopener">Amazon Lightsail: Simplifying the Cloud</a><span class="alura-date">Jun 2023</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- MAKER -->
@@ -673,6 +735,48 @@
         <ul style="margin:0; padding-left:18px; color:var(--ink-2); font-size:.95rem">
           <li style="margin:3px 0"><strong>Google Advanced Data Analytics Professional Certificate</strong> — Coursera, in progress (Course 1, Foundations of Data Science — 80% complete)</li>
           <li style="margin:3px 0"><strong>IMPACTA, Brazil</strong> — Java I &amp; II · Linux I &amp; II · UML · LPI 101 (Linux Professional Institute)</li>
+          <li style="margin:3px 0"><strong>Alura — Professional Courses, Brazil (26 courses)</strong>
+            <ul style="margin:4px 0 0; padding-left:18px">
+              <li style="margin:3px 0"><strong>Java (20 courses):</strong>
+                <ul style="margin:2px 0 0; padding-left:18px">
+                  <li style="margin:2px 0">Java: Working with Lists and Data Collections (Nov 2023)</li>
+                  <li style="margin:2px 0">Java: Creating Your First Application (Nov 2023)</li>
+                  <li style="margin:2px 0">HTTP: Understanding the Web Under the Hood (Jan 2023)</li>
+                  <li style="margin:2px 0">Java and JPA: Advanced Queries, Performance and Complex Models (Dec 2022)</li>
+                  <li style="margin:2px 0">Persistence with JPA: Hibernate (Dec 2022)</li>
+                  <li style="margin:2px 0">Java and JDBC: Working with a Database (Dec 2022)</li>
+                  <li style="margin:2px 0">Maven: Dependency Management and Building Java Applications (Dec 2022)</li>
+                  <li style="margin:2px 0">Java Servlet: Java Web Programming (Nov 2022)</li>
+                  <li style="margin:2px 0">Java Servlet: Authentication, Authorisation and the MVC Pattern (Nov 2022)</li>
+                  <li style="margin:2px 0">Git and GitHub: Controlling and Sharing Your Code (Nov 2022)</li>
+                  <li style="margin:2px 0">Java 8: Discovering What&#8217;s New in This Version (Oct 2022)</li>
+                  <li style="margin:2px 0">TDD and Java: Automated Testing with JUnit (Oct 2022)</li>
+                  <li style="margin:2px 0">Java Collections: Mastering Lists, Sets and Maps (Oct 2022)</li>
+                  <li style="margin:2px 0">Java and java.io: Streams, Readers and Writers (Oct 2022)</li>
+                  <li style="margin:2px 0">Java Exceptions: Learning to Create, Throw and Handle Exceptions (Sep 2022)</li>
+                  <li style="margin:2px 0">Java and java.lang: Programming with the Object and String Classes (Sep 2022)</li>
+                  <li style="margin:2px 0">Java Polymorphism: Understanding Inheritance and Interfaces (Sep 2022)</li>
+                  <li style="margin:2px 0">Java and java.util: Collections, Wrappers and Lambda Expressions (Sep 2022)</li>
+                  <li style="margin:2px 0">Java OOP: Understanding Object Orientation (Aug 2022)</li>
+                  <li style="margin:2px 0">Java JRE and JDK: Compiling and Running Your Program (Aug 2022)</li>
+                </ul>
+              </li>
+              <li style="margin:3px 0"><strong>Spring Boot (3 courses):</strong>
+                <ul style="margin:2px 0 0; padding-left:18px">
+                  <li style="margin:2px 0">Spring Boot 3: Documenting, Testing and Preparing an API for Deployment (Apr 2023)</li>
+                  <li style="margin:2px 0">Spring Boot 3: Applying Best Practices and Securing a REST API (Jan 2023)</li>
+                  <li style="margin:2px 0">Spring Boot 3: Developing a REST API in Java (Dec 2022)</li>
+                </ul>
+              </li>
+              <li style="margin:3px 0"><strong>Other (3 courses):</strong>
+                <ul style="margin:2px 0 0; padding-left:18px">
+                  <li style="margin:2px 0">Machine Learning: Classification with SKLearn (Oct 2025)</li>
+                  <li style="margin:2px 0">Android with Kotlin: Building an App (Dec 2024)</li>
+                  <li style="margin:2px 0">Amazon Lightsail: Simplifying the Cloud (Jun 2023)</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
         </ul>
       </div>
 
@@ -839,6 +943,36 @@
         'CERTIFICATIONS & TRAINING',
         '- Google Advanced Data Analytics Professional Certificate - Coursera, in progress (Course 1, Foundations of Data Science - 80% complete)',
         '- IMPACTA, Brazil - Java I & II; Linux I & II; UML; LPI 101 (Linux Professional Institute)',
+        '- Alura - Professional Courses, Brazil (26 courses)',
+        '  Java (20 courses):',
+        '  - Java: Working with Lists and Data Collections (Nov 2023)',
+        '  - Java: Creating Your First Application (Nov 2023)',
+        '  - HTTP: Understanding the Web Under the Hood (Jan 2023)',
+        '  - Java and JPA: Advanced Queries, Performance and Complex Models (Dec 2022)',
+        '  - Persistence with JPA: Hibernate (Dec 2022)',
+        '  - Java and JDBC: Working with a Database (Dec 2022)',
+        '  - Maven: Dependency Management and Building Java Applications (Dec 2022)',
+        '  - Java Servlet: Java Web Programming (Nov 2022)',
+        '  - Java Servlet: Authentication, Authorisation and the MVC Pattern (Nov 2022)',
+        '  - Git and GitHub: Controlling and Sharing Your Code (Nov 2022)',
+        '  - Java 8: Discovering What\'s New in This Version (Oct 2022)',
+        '  - TDD and Java: Automated Testing with JUnit (Oct 2022)',
+        '  - Java Collections: Mastering Lists, Sets and Maps (Oct 2022)',
+        '  - Java and java.io: Streams, Readers and Writers (Oct 2022)',
+        '  - Java Exceptions: Learning to Create, Throw and Handle Exceptions (Sep 2022)',
+        '  - Java and java.lang: Programming with the Object and String Classes (Sep 2022)',
+        '  - Java Polymorphism: Understanding Inheritance and Interfaces (Sep 2022)',
+        '  - Java and java.util: Collections, Wrappers and Lambda Expressions (Sep 2022)',
+        '  - Java OOP: Understanding Object Orientation (Aug 2022)',
+        '  - Java JRE and JDK: Compiling and Running Your Program (Aug 2022)',
+        '  Spring Boot (3 courses):',
+        '  - Spring Boot 3: Documenting, Testing and Preparing an API for Deployment (Apr 2023)',
+        '  - Spring Boot 3: Applying Best Practices and Securing a REST API (Jan 2023)',
+        '  - Spring Boot 3: Developing a REST API in Java (Dec 2022)',
+        '  Other (3 courses):',
+        '  - Machine Learning: Classification with SKLearn (Oct 2025)',
+        '  - Android with Kotlin: Building an App (Dec 2024)',
+        '  - Amazon Lightsail: Simplifying the Cloud (Jun 2023)',
         '',
         'VOLUNTEERING',
         'UIPA - Jundiai, Brazil - volunteer work with the animal protection organisation in Jundiai.',
