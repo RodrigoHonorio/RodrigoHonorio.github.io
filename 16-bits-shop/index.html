@@ -809,7 +809,7 @@
           <div class="sec-head">
             <h2>Your Basket</h2>
             <span class="rule" aria-hidden="true"></span>
-            <p>Add what you fancy, then send us your proposal. Rodrigo confirms every order personally — the payment link appears here once he has approved it. UK delivery only.</p>
+            <p>Add what you fancy, then send us your proposal. Rodrigo confirms every order personally — once he has approved it, we email you the payment link. UK delivery only.</p>
           </div>
           <div class="basket-grid">
             <div class="basket-card">
@@ -865,15 +865,54 @@
                   <div class="field"><label for="coPostcode">Postcode</label>
                     <input id="coPostcode" type="text" autocomplete="postal-code" placeholder="e.g. NW1 8AB" /></div>
                 </div>
+                <div class="field" id="emailField"><label for="coEmail">Email for your payment link</label>
+                  <input id="coEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+                  <p class="basket-note" id="emailNote">Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.</p></div>
                 <div class="field"><label for="coObs">Notes for Rodrigo (optional)</label>
                   <input id="coObs" type="text" placeholder="Anything we should know?" /></div>
                 <button class="btn btn-red" type="submit" id="sendProposalBtn">Send proposal to Rodrigo</button>
-                <p class="basket-note">No payment yet — Rodrigo checks your proposal first. Once he approves it, your PayPal payment link appears below.</p>
+                <p class="basket-note">No payment yet — Rodrigo checks your proposal first. Once he approves it, we email you the PayPal payment link (it also appears below).</p>
               </form>
               <p id="basketMsg" role="status" aria-live="polite"></p>
               <div id="orderStatusBox"></div>
               <div id="myOrdersBox"></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="followup">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>How was your order?</h2>
+            <span class="rule" aria-hidden="true"></span>
+            <p>Already received your parcel? Tell us in 10 seconds — it helps our little shop a lot. 💙</p>
+          </div>
+          <div class="basket-card" style="max-width:640px">
+            <form id="followUpForm">
+              <div class="field"><label for="fuNumber">Order number</label>
+                <input id="fuNumber" type="text" placeholder="e.g. 16B-0001" required /></div>
+              <div class="field"><label for="fuEmail">Email used for the order</label>
+                <input id="fuEmail" type="email" autocomplete="email" placeholder="you@example.com" required /></div>
+              <div class="field"><label>How do you feel about your order?</label><br />
+                <label><input type="radio" name="fuRating" value="feliz" required /> 😊 Happy</label>
+                <label><input type="radio" name="fuRating" value="mais_ou_menos" /> 😐 So-so</label>
+                <label><input type="radio" name="fuRating" value="nao_feliz" /> 😞 Unhappy</label></div>
+              <div id="fuProblemBox" hidden>
+                <div class="field"><label for="fuProblemType">What happened?</label>
+                  <select id="fuProblemType">
+                    <option value="nao_entregue">Not delivered</option>
+                    <option value="endereco_errado">Delivered to the wrong address</option>
+                    <option value="defeito">Faulty / wrong item / damaged</option>
+                    <option value="outro">Took too long / something else</option>
+                  </select></div>
+                <div class="field"><label for="fuDetail">Tell us a bit more</label>
+                  <input id="fuDetail" type="text" placeholder="What went wrong?" /></div>
+              </div>
+              <button class="btn btn-red" type="submit">Send</button>
+              <p id="fuMsg" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </section>
@@ -888,7 +927,7 @@
           <ol class="how">
             <li><span class="k">STEP 1</span><h3>Message us</h3><p>Send a DM to <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">@16bits.shop</a> or email <a href="mailto:16bitsuk@gmail.com">16bitsuk@gmail.com</a> saying which guard you'd like — or use the message builder above.</p></li>
             <li><span class="k">STEP 2</span><h3>Confirm the details</h3><p>We confirm your delivery address and work out the exact postage with you before anything is paid.</p></li>
-            <li><span class="k">STEP 3</span><h3>Pay with PayPal</h3><p>Once Rodrigo has approved your proposal, your PayPal payment link appears on this page — keyrings are £4 each, plus the agreed postage.</p></li>
+            <li><span class="k">STEP 3</span><h3>Pay with PayPal</h3><p>Once Rodrigo has approved your proposal, we email you the PayPal payment link — keyrings are £4 each, plus the agreed postage.</p></li>
             <li><span class="k">STEP 4</span><h3>Posted to you</h3><p>Your guard is printed, chained and posted from Camden Town, London. Level complete.</p></li>
           </ol>
           <div class="contact-email">
@@ -911,7 +950,7 @@
             </details>
             <details>
               <summary>How do I pay?</summary>
-              <p>By PayPal — once Rodrigo has approved your proposal, your payment link appears in your basket on this page (or in the DMs if you ordered there).</p>
+              <p>By PayPal — once Rodrigo has approved your proposal, we email you the payment link (or send it in the DMs if you ordered there). T-shirts don't need approval: the link appears straight away.</p>
             </details>
             <details>
               <summary>Can I order both guards?</summary>
@@ -1176,10 +1215,14 @@
       el('savedAddressBox').hidden = false;
       el('savedAddressText').textContent = customer.name + ', ' + customer.address + ', ' + customer.postcode;
       el('guestFields').hidden = true;
+      el('coEmail').hidden = true;
+      el('emailNote').textContent = 'Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to ' + customer.email + '.';
       showTab('Guest');
     } else {
       el('savedAddressBox').hidden = true;
       el('guestFields').hidden = false;
+      el('coEmail').hidden = false;
+      el('emailNote').textContent = 'Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.';
       el('myOrdersBox').textContent = '';
     }
   }
@@ -1309,7 +1352,7 @@
     if (!items.length) { msg('Your basket is empty — add something first.'); return; }
     var useSaved = customer && document.querySelector('input[name="addrChoice"]:checked')
       && document.querySelector('input[name="addrChoice"]:checked').value === 'saved';
-    var details = { observations: el('coObs').value };
+    var details = { observations: el('coObs').value, email: customer ? customer.email : el('coEmail').value };
     if (!useSaved) {
       details.name = el('coName').value;
       details.instagram = el('coInstagram').value;
@@ -1326,13 +1369,36 @@
           localStorage.setItem('16bits-last-order', JSON.stringify(lastOrder));
           basket = {}; saveBasket(); renderBasket();
           msg(data.message);
-          renderOrderBox({ number: data.orderNumber, total: data.total, status: 'proposta' });
+          renderOrderBox({ number: data.orderNumber, total: data.total, status: data.status || 'proposta', payLink: data.payLink });
           if (customer) loadMe();
         } else { msg(data.error || 'We could not send your proposal.'); }
       }).catch(function () {
         el('sendProposalBtn').disabled = false;
         msg('We could not reach the shop just now. Please try again, or message us on Instagram @16bits.shop.');
       });
+  });
+
+  // Follow-up pós-entrega (13/12/2026)
+  document.querySelectorAll('input[name="fuRating"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      el('fuProblemBox').hidden = (r.value === 'feliz' || !r.checked);
+    });
+  });
+  el('followUpForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var rating = document.querySelector('input[name="fuRating"]:checked');
+    if (!rating) { el('fuMsg').textContent = 'Please choose happy, so-so or unhappy.'; return; }
+    api('/follow-up', { method: 'POST', body: JSON.stringify({
+      number: el('fuNumber').value, email: el('fuEmail').value,
+      rating: rating.value,
+      problemType: rating.value === 'feliz' ? '' : el('fuProblemType').value,
+      detail: rating.value === 'feliz' ? '' : el('fuDetail').value
+    })}).then(function (data) {
+      el('fuMsg').textContent = data.ok ? data.message
+        : (data.error || 'Something went wrong. Please try again.');
+    }).catch(function () {
+      el('fuMsg').textContent = 'We could not reach the shop just now. Please try again, or message us on Instagram @16bits.shop.';
+    });
   });
 
   renderBasket();
