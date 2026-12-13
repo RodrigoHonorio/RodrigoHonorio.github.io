@@ -464,6 +464,8 @@
           <a href="#prints">3D Prints</a>
           <a href="#shirts">T-Shirts</a>
           <a href="#robotics">Robotics</a>
+          <a href="#basket">Basket<span id="basketCount"></span></a>
+          <a href="#basket">Sign in</a>
           <a href="#how">How to order</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -559,7 +561,7 @@
                 <div class="priceline"><span class="amount">£4</span><span class="plus">+ postage</span></div>
                 <div class="actions">
                   <a class="btn btn-red" href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">Order by DM</a>
-                  <a class="btn btn-yellow" href="https://www.paypal.me/16BitsShop" target="_blank" rel="noopener">Pay with PayPal</a>
+                  <button class="btn btn-yellow" type="button" data-add="mario-keyring">Add to basket</button>
                 </div>
               </div>
             </article>
@@ -583,7 +585,7 @@
                 <div class="priceline"><span class="amount">£4</span><span class="plus">+ postage</span></div>
                 <div class="actions">
                   <a class="btn btn-red" href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">Order by DM</a>
-                  <a class="btn btn-yellow" href="https://www.paypal.me/16BitsShop" target="_blank" rel="noopener">Pay with PayPal</a>
+                  <button class="btn btn-yellow" type="button" data-add="tales-keyring">Add to basket</button>
                 </div>
               </div>
             </article>
@@ -682,7 +684,7 @@
                 <div class="priceline"><span class="amount">£20</span><span class="plus">+ postage</span></div>
                 <div class="actions">
                   <a class="btn btn-red" href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">Order by DM</a>
-                  <a class="btn btn-yellow" href="https://www.paypal.me/16BitsShop" target="_blank" rel="noopener">Pay with PayPal</a>
+                  <button class="btn btn-yellow" type="button" data-add="tnt-box">Add to basket</button>
                 </div>
               </div>
             </article>
@@ -701,7 +703,7 @@
                 <div class="priceline"><span class="amount">£15</span><span class="plus">+ postage</span></div>
                 <div class="actions">
                   <a class="btn btn-red" href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">Order by DM</a>
-                  <a class="btn btn-yellow" href="https://www.paypal.me/16BitsShop" target="_blank" rel="noopener">Pay with PayPal</a>
+                  <button class="btn btn-yellow" type="button" data-add="poke-ball">Add to basket</button>
                 </div>
               </div>
             </article>
@@ -802,6 +804,80 @@
         </div>
       </section>
 
+            <section id="basket">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Your Basket</h2>
+            <span class="rule" aria-hidden="true"></span>
+            <p>Add what you fancy, then send us your proposal. Rodrigo confirms every order personally — the payment link appears here once he has approved it. UK delivery only.</p>
+          </div>
+          <div class="basket-grid">
+            <div class="basket-card">
+              <h3>Basket</h3>
+              <div id="basketItems"><p class="basket-empty">Your basket is empty — add a keyring or a 3D print above.</p></div>
+              <div id="basketTotals"></div>
+              <p class="basket-note">Postage is Royal Mail Tracked 48: £2.90 for keyrings (large letter), £3.75 for a small parcel (Poké Ball, TNT Box, mixed orders or 10+ keyrings). Rodrigo needs 1 working day to make your item, then delivery usually takes 2–3 working days.</p>
+            </div>
+            <div class="basket-card">
+              <h3>Your details</h3>
+              <div id="accountBox"></div>
+              <div class="auth-tabs" role="tablist" aria-label="Checkout options">
+                <button type="button" id="tabGuest" class="auth-tab active">Guest</button>
+                <button type="button" id="tabLogin" class="auth-tab">Sign in</button>
+                <button type="button" id="tabRegister" class="auth-tab">Create account</button>
+              </div>
+              <form id="loginForm" hidden>
+                <div class="field"><label for="liEmail">Email</label>
+                  <input id="liEmail" type="email" autocomplete="email" required /></div>
+                <div class="field"><label for="liPassword">Password</label>
+                  <input id="liPassword" type="password" autocomplete="current-password" required /></div>
+                <button class="btn btn-navy" type="submit">Sign in</button>
+              </form>
+              <form id="registerForm" hidden>
+                <div class="field"><label for="rgName">Full name</label>
+                  <input id="rgName" type="text" autocomplete="name" required /></div>
+                <div class="field"><label for="rgEmail">Email</label>
+                  <input id="rgEmail" type="email" autocomplete="email" required /></div>
+                <div class="field"><label for="rgPassword">Password (at least 10 characters)</label>
+                  <input id="rgPassword" type="password" autocomplete="new-password" minlength="10" required /></div>
+                <div class="field"><label for="rgInstagram">Instagram handle (optional)</label>
+                  <input id="rgInstagram" type="text" placeholder="@yourhandle" /></div>
+                <div class="field"><label for="rgAddress">Delivery address</label>
+                  <input id="rgAddress" type="text" autocomplete="street-address" placeholder="House number and street, town" required /></div>
+                <div class="field"><label for="rgPostcode">Postcode</label>
+                  <input id="rgPostcode" type="text" autocomplete="postal-code" placeholder="e.g. NW1 8AB" required /></div>
+                <button class="btn btn-navy" type="submit">Create account</button>
+              </form>
+              <form id="checkoutForm">
+                <div id="savedAddressBox" hidden>
+                  <p><strong>Is this your delivery address?</strong></p>
+                  <p id="savedAddressText"></p>
+                  <label><input type="radio" name="addrChoice" value="saved" checked /> Yes, deliver here</label><br />
+                  <label><input type="radio" name="addrChoice" value="different" /> No, use a different address for this order</label>
+                </div>
+                <div id="guestFields">
+                  <div class="field"><label for="coName">Full name</label>
+                    <input id="coName" type="text" autocomplete="name" /></div>
+                  <div class="field"><label for="coInstagram">Instagram handle (optional)</label>
+                    <input id="coInstagram" type="text" placeholder="@yourhandle" /></div>
+                  <div class="field"><label for="coAddress">Delivery address</label>
+                    <input id="coAddress" type="text" autocomplete="street-address" placeholder="House number and street, town" /></div>
+                  <div class="field"><label for="coPostcode">Postcode</label>
+                    <input id="coPostcode" type="text" autocomplete="postal-code" placeholder="e.g. NW1 8AB" /></div>
+                </div>
+                <div class="field"><label for="coObs">Notes for Rodrigo (optional)</label>
+                  <input id="coObs" type="text" placeholder="Anything we should know?" /></div>
+                <button class="btn btn-red" type="submit" id="sendProposalBtn">Send proposal to Rodrigo</button>
+                <p class="basket-note">No payment yet — Rodrigo checks your proposal first. Once he approves it, your PayPal payment link appears below.</p>
+              </form>
+              <p id="basketMsg" role="status" aria-live="polite"></p>
+              <div id="orderStatusBox"></div>
+              <div id="myOrdersBox"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="how">
         <div class="wrap">
           <div class="sec-head">
@@ -812,7 +888,7 @@
           <ol class="how">
             <li><span class="k">STEP 1</span><h3>Message us</h3><p>Send a DM to <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">@16bits.shop</a> or email <a href="mailto:16bitsuk@gmail.com">16bitsuk@gmail.com</a> saying which guard you'd like — or use the message builder above.</p></li>
             <li><span class="k">STEP 2</span><h3>Confirm the details</h3><p>We confirm your delivery address and work out the exact postage with you before anything is paid.</p></li>
-            <li><span class="k">STEP 3</span><h3>Pay with PayPal</h3><p>Pay securely at <a href="https://www.paypal.me/16BitsShop" target="_blank" rel="noopener">paypal.me/16BitsShop</a> — £4 per keychain, plus the agreed postage.</p></li>
+            <li><span class="k">STEP 3</span><h3>Pay with PayPal</h3><p>Once Rodrigo has approved your proposal, your PayPal payment link appears on this page — keyrings are £4 each, plus the agreed postage.</p></li>
             <li><span class="k">STEP 4</span><h3>Posted to you</h3><p>Your guard is printed, chained and posted from Camden Town, London. Level complete.</p></li>
           </ol>
           <div class="contact-email">
@@ -835,7 +911,7 @@
             </details>
             <details>
               <summary>How do I pay?</summary>
-              <p>By PayPal — just head to <a href="https://www.paypal.me/16BitsShop" target="_blank" rel="noopener">paypal.me/16BitsShop</a> once we've confirmed your order in the DMs.</p>
+              <p>By PayPal — once Rodrigo has approved your proposal, your payment link appears in your basket on this page (or in the DMs if you ordered there).</p>
             </details>
             <details>
               <summary>Can I order both guards?</summary>
@@ -881,7 +957,7 @@
           <ul>
             <li><a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">Instagram — @16bits.shop</a></li>
             <li><a href="mailto:16bitsuk@gmail.com">Email — 16bitsuk@gmail.com</a></li>
-            <li><a href="https://www.paypal.me/16BitsShop" target="_blank" rel="noopener">PayPal — paypal.me/16BitsShop</a></li>
+            <li><a href="#basket">Basket — send a proposal</a></li>
           </ul>
           <p style="margin-top:.6rem">📍 Camden Town, London</p>
         </div>
@@ -963,5 +1039,307 @@
         });
       })();
     </script>
+  <style>
+.basket-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:820px){.basket-grid{grid-template-columns:1fr}}
+.basket-card{background:#fff;border:3px solid #101838;box-shadow:6px 6px 0 rgba(16,24,56,.35);padding:1.1rem}
+.basket-card h3{margin-top:0}
+.basket-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:2px dashed #bcd9f5}
+.basket-row .qty button{width:2rem;height:2rem;font-weight:bold;cursor:pointer}
+.basket-note{font-size:.88rem;color:#334}
+.auth-tabs{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}
+.auth-tab{padding:.5rem .9rem;border:3px solid #101838;background:#eaf7ff;font-weight:bold;cursor:pointer;font-family:inherit}
+.auth-tab.active{background:#ffd83d}
+#basketMsg{font-weight:bold}
+.order-box{border:3px solid #101838;background:#eaf7ff;padding:.8rem;margin-top:.8rem}
+</style>
+<script>
+(function () {
+  var API = 'https://goldfish-discuss-dosage.ngrok-free.dev/loja/api';
+  var CATALOG = {
+    'mario-keyring': { name: 'Mario Royal Guard keyring', price: 4, kind: 'keyring' },
+    'tales-keyring': { name: 'Tales Fox Guard keyring', price: 4, kind: 'keyring' },
+    'poke-ball': { name: 'Poké Ball (8 cm, opens)', price: 15, kind: 'parcel' },
+    'tnt-box': { name: 'Minecraft TNT Box', price: 20, kind: 'parcel' }
+  };
+  var basket = {};
+  try { basket = JSON.parse(localStorage.getItem('16bits-basket') || '{}'); } catch (e) { basket = {}; }
+  var token = localStorage.getItem('16bits-token') || '';
+  var customer = null;
+  var lastOrder = null;
+  try { lastOrder = JSON.parse(localStorage.getItem('16bits-last-order') || 'null'); } catch (e) {}
+
+  function el(id) { return document.getElementById(id); }
+  function money(v) { return '£' + v.toFixed(2); }
+  function msg(text) { el('basketMsg').textContent = text || ''; }
+
+  function api(path, options) {
+    options = options || {};
+    options.headers = options.headers || {};
+    options.headers['ngrok-skip-browser-warning'] = '1';
+    if (options.body) options.headers['Content-Type'] = 'application/json';
+    if (token) options.headers['Authorization'] = 'Bearer ' + token;
+    return fetch(API + path, options).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'Something went wrong. Please try again.' }; })
+        .then(function (data) { data._status = r.status; return data; });
+    });
+  }
+
+  function saveBasket() { localStorage.setItem('16bits-basket', JSON.stringify(basket)); }
+
+  function renderBasket() {
+    var box = el('basketItems');
+    box.textContent = '';
+    var ids = Object.keys(basket).filter(function (id) { return CATALOG[id] && basket[id] > 0; });
+    var navCount = el('basketCount');
+    var totalQty = ids.reduce(function (s, id) { return s + basket[id]; }, 0);
+    if (navCount) navCount.textContent = totalQty ? ' (' + totalQty + ')' : '';
+    if (!ids.length) {
+      var p = document.createElement('p');
+      p.className = 'basket-empty';
+      p.textContent = 'Your basket is empty — add a keyring or a 3D print above.';
+      box.appendChild(p);
+      el('basketTotals').textContent = '';
+      return;
+    }
+    var subtotal = 0, keyrings = 0, parcel = false;
+    ids.forEach(function (id) {
+      var item = CATALOG[id], qty = basket[id];
+      subtotal += item.price * qty;
+      if (item.kind === 'keyring') keyrings += qty; else parcel = true;
+      var row = document.createElement('div'); row.className = 'basket-row';
+      var label = document.createElement('span');
+      label.textContent = item.name + ' — ' + money(item.price * qty);
+      var controls = document.createElement('span'); controls.className = 'qty';
+      var minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−';
+      minus.setAttribute('aria-label', 'Remove one ' + item.name);
+      minus.addEventListener('click', function () { basket[id]--; if (basket[id] <= 0) delete basket[id]; saveBasket(); renderBasket(); });
+      var count = document.createElement('span'); count.textContent = ' ' + qty + ' ';
+      var plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Add one more ' + item.name);
+      plus.addEventListener('click', function () { basket[id] = Math.min(99, basket[id] + 1); saveBasket(); renderBasket(); });
+      controls.appendChild(minus); controls.appendChild(count); controls.appendChild(plus);
+      row.appendChild(label); row.appendChild(controls);
+      box.appendChild(row);
+    });
+    var postage = (parcel || keyrings >= 10) ? 3.75 : 2.90;
+    var totals = el('basketTotals');
+    totals.textContent = '';
+    [['Subtotal', subtotal], ['Postage (Royal Mail Tracked 48)', postage], ['Total', subtotal + postage]].forEach(function (pair, i) {
+      var row = document.createElement('div'); row.className = 'basket-row';
+      var a = document.createElement('span'); a.textContent = pair[0];
+      var b = document.createElement('strong'); b.textContent = money(pair[1]);
+      if (i === 2) { a.style.fontWeight = 'bold'; }
+      row.appendChild(a); row.appendChild(b); totals.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll('[data-add]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-add');
+      basket[id] = Math.min(99, (basket[id] || 0) + 1);
+      saveBasket(); renderBasket();
+      msg(CATALOG[id].name + ' added to your basket.');
+      document.getElementById('basket').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function showTab(which) {
+    ['Guest', 'Login', 'Register'].forEach(function (t) {
+      el('tab' + t).classList.toggle('active', t === which);
+    });
+    el('loginForm').hidden = which !== 'Login';
+    el('registerForm').hidden = which !== 'Register';
+    el('checkoutForm').hidden = which !== 'Guest' && !customer;
+    if (customer) el('checkoutForm').hidden = false;
+  }
+  el('tabGuest').addEventListener('click', function () { showTab('Guest'); });
+  el('tabLogin').addEventListener('click', function () { showTab('Login'); });
+  el('tabRegister').addEventListener('click', function () { showTab('Register'); });
+
+  function renderAccount() {
+    var box = el('accountBox');
+    box.textContent = '';
+    if (customer) {
+      var p = document.createElement('p');
+      p.textContent = 'Signed in as ' + customer.name + ' (' + customer.email + '). ';
+      var out = document.createElement('button');
+      out.type = 'button'; out.className = 'auth-tab'; out.textContent = 'Sign out';
+      out.addEventListener('click', function () {
+        api('/logout', { method: 'POST', body: '{}' }).finally(function () {
+          token = ''; customer = null;
+          localStorage.removeItem('16bits-token');
+          renderAccount(); msg('Signed out. See you soon!');
+        });
+      });
+      p.appendChild(out); box.appendChild(p);
+      el('savedAddressBox').hidden = false;
+      el('savedAddressText').textContent = customer.name + ', ' + customer.address + ', ' + customer.postcode;
+      el('guestFields').hidden = true;
+      showTab('Guest');
+    } else {
+      el('savedAddressBox').hidden = true;
+      el('guestFields').hidden = false;
+      el('myOrdersBox').textContent = '';
+    }
+  }
+
+  document.querySelectorAll('input[name="addrChoice"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      el('guestFields').hidden = radio.value === 'saved' && radio.checked ? true : false;
+      if (radio.value === 'different' && radio.checked) el('guestFields').hidden = false;
+    });
+  });
+
+  function loadMe() {
+    if (!token) { renderAccount(); return; }
+    api('/me').then(function (data) {
+      if (data.ok) {
+        customer = data.customer;
+        renderAccount();
+        renderMyOrders(data.orders || []);
+      } else {
+        token = ''; localStorage.removeItem('16bits-token');
+        renderAccount();
+      }
+    }).catch(function () { renderAccount(); });
+  }
+
+  function statusText(order) {
+    var map = {
+      'proposta': 'Waiting for Rodrigo to confirm your proposal…',
+      'aprovado': 'Approved by Rodrigo — you can pay now!',
+      'pago': 'Payment received. Rodrigo will make your item (1 working day).',
+      'fabricando': 'Rodrigo is making your item.',
+      'pronto': 'Your item is ready and will be posted shortly.',
+      'enviado': 'Posted! Royal Mail Tracked 48 usually takes 2–3 working days.',
+      'entregue': 'Delivered. Thank you!',
+      'rejeitado': 'Sorry — Rodrigo could not accept this proposal. Please adjust your basket and send a new one, or message us on Instagram @16bits.shop.',
+      'cancelado': 'This order was cancelled.'
+    };
+    return map[order.status] || order.status;
+  }
+
+  function renderOrderBox(order) {
+    var box = el('orderStatusBox');
+    box.textContent = '';
+    if (!order) return;
+    var div = document.createElement('div'); div.className = 'order-box';
+    var h = document.createElement('strong');
+    h.textContent = 'Order ' + order.number + ' — £' + order.total;
+    var p = document.createElement('p'); p.textContent = statusText(order);
+    div.appendChild(h); div.appendChild(p);
+    if (order.payLink) {
+      var a = document.createElement('a');
+      a.className = 'btn btn-yellow'; a.href = order.payLink;
+      a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Pay with PayPal — £' + order.total;
+      div.appendChild(a);
+    }
+    if (order.trackingCode) {
+      var t = document.createElement('p');
+      t.textContent = 'Tracking code: ' + order.trackingCode;
+      div.appendChild(t);
+    }
+    box.appendChild(div);
+  }
+
+  function renderMyOrders(orders) {
+    var box = el('myOrdersBox');
+    box.textContent = '';
+    if (!orders.length) return;
+    var h = document.createElement('h4'); h.textContent = 'Your orders';
+    box.appendChild(h);
+    orders.forEach(function (order) {
+      var p = document.createElement('p');
+      p.textContent = order.number + ' · ' + order.item + ' · £' + order.total + ' — ' + statusText(order);
+      box.appendChild(p);
+      if (order.payLink) {
+        var a = document.createElement('a');
+        a.className = 'btn btn-yellow'; a.href = order.payLink;
+        a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Pay ' + order.number + ' with PayPal';
+        box.appendChild(a);
+      }
+    });
+  }
+
+  function pollLastOrder() {
+    if (!lastOrder || !lastOrder.number || !lastOrder.statusToken) return;
+    api('/order-status?number=' + encodeURIComponent(lastOrder.number)
+        + '&token=' + encodeURIComponent(lastOrder.statusToken))
+      .then(function (data) { if (data.ok) renderOrderBox(data.order); })
+      .catch(function () {});
+  }
+
+  el('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault(); msg('Signing you in…');
+    api('/login', { method: 'POST', body: JSON.stringify({
+      email: el('liEmail').value, password: el('liPassword').value
+    })}).then(function (data) {
+      if (data.ok) {
+        token = data.token; customer = data.customer;
+        localStorage.setItem('16bits-token', token);
+        renderAccount(); loadMe();
+        msg('Welcome back, ' + customer.name + '!');
+      } else { msg(data.error || 'Sign-in failed.'); }
+    }).catch(function () { msg('We could not reach the shop just now. Please try again.'); });
+  });
+
+  el('registerForm').addEventListener('submit', function (ev) {
+    ev.preventDefault(); msg('Creating your account…');
+    api('/register', { method: 'POST', body: JSON.stringify({
+      name: el('rgName').value, email: el('rgEmail').value,
+      password: el('rgPassword').value, instagram: el('rgInstagram').value,
+      address: el('rgAddress').value, postcode: el('rgPostcode').value
+    })}).then(function (data) {
+      if (data.ok) {
+        token = data.token; customer = data.customer;
+        localStorage.setItem('16bits-token', token);
+        renderAccount(); loadMe();
+        msg('Account created — welcome to 16 Bits, ' + customer.name + '!');
+      } else { msg(data.error || 'We could not create your account.'); }
+    }).catch(function () { msg('We could not reach the shop just now. Please try again.'); });
+  });
+
+  el('checkoutForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var items = Object.keys(basket).filter(function (id) { return CATALOG[id] && basket[id] > 0; })
+      .map(function (id) { return { id: id, qty: basket[id] }; });
+    if (!items.length) { msg('Your basket is empty — add something first.'); return; }
+    var useSaved = customer && document.querySelector('input[name="addrChoice"]:checked')
+      && document.querySelector('input[name="addrChoice"]:checked').value === 'saved';
+    var details = { observations: el('coObs').value };
+    if (!useSaved) {
+      details.name = el('coName').value;
+      details.instagram = el('coInstagram').value;
+      details.address = el('coAddress').value;
+      details.postcode = el('coPostcode').value;
+    }
+    el('sendProposalBtn').disabled = true;
+    msg('Sending your proposal to Rodrigo…');
+    api('/proposal', { method: 'POST', body: JSON.stringify({ items: items, details: details }) })
+      .then(function (data) {
+        el('sendProposalBtn').disabled = false;
+        if (data.ok) {
+          lastOrder = { number: data.orderNumber, statusToken: data.statusToken };
+          localStorage.setItem('16bits-last-order', JSON.stringify(lastOrder));
+          basket = {}; saveBasket(); renderBasket();
+          msg(data.message);
+          renderOrderBox({ number: data.orderNumber, total: data.total, status: 'proposta' });
+          if (customer) loadMe();
+        } else { msg(data.error || 'We could not send your proposal.'); }
+      }).catch(function () {
+        el('sendProposalBtn').disabled = false;
+        msg('We could not reach the shop just now. Please try again, or message us on Instagram @16bits.shop.');
+      });
+  });
+
+  renderBasket();
+  loadMe();
+  pollLastOrder();
+  setInterval(function () { pollLastOrder(); if (customer) loadMe(); }, 30000);
+})();
+</script>
   </body>
 </html>
