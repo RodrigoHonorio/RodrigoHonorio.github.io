@@ -1538,7 +1538,7 @@ body.drawer-open{overflow:hidden}
       password: el('rgPassword').value, instagram: el('rgInstagram').value,
       address: el('rgAddress').value, postcode: el('rgPostcode').value,
       phone: el('rgPhone').value, promotions: getPromotions('rg')
-    }).then(function (data) {
+    })}).then(function (data) {
       if (data.ok) {
         // Formulario desaparece; so a mensagem de verificar o
         // e-mail fica. O clique no link loga automaticamente.
