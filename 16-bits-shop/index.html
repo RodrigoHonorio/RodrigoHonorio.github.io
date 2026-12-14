@@ -141,10 +141,11 @@
       @media (prefers-color-scheme: dark){ .checker{ background:repeating-conic-gradient(#000 0% 25%, var(--yellow) 0% 50%) 0 0/28px 28px; } }
 
       /* top strip */
-      .topstrip{ background:var(--navy); color:#fff; font-weight:800; font-size:.86rem; }
+      .topstrip{ background:linear-gradient(180deg,#eaf7ff,#d6f0ff); color:var(--navy); font-weight:800; font-size:.86rem; }
       .topstrip .wrap{ display:flex; flex-wrap:wrap; gap:.35rem 1.25rem; align-items:center; justify-content:space-between; padding:.5rem 0; }
-      .topstrip .dot{ color:var(--yellow); }
-      .topstrip a{ color:#fff; text-decoration-color:var(--yellow); text-underline-offset:3px; display:inline-flex; align-items:center; min-height:2rem; }
+      .topstrip .dot{ color:var(--red); }
+      .topstrip a{ color:var(--navy); text-decoration-color:var(--pink); text-underline-offset:3px; display:inline-flex; align-items:center; gap:.35rem; min-height:2rem; }
+      .topstrip a svg{ width:16px; height:16px; flex:none; }
 
       /* header */
       header.site{ padding:1.5rem 0 .6rem; }
@@ -191,7 +192,15 @@
       @media (prefers-color-scheme: dark){ .sticky-btn{ color:var(--ink); border-color:var(--card-border); } }
       .sticky-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--navy); }
       .sticky-btn.create{ background:var(--yellow); color:var(--navy); }
-      .sticky-btn svg{ width:20px; height:20px; flex:none; }
+      .sticky-btn.signin{ background:#bde7ff; color:var(--navy); }
+      .sticky-btn.basket-btn{ background:#b8f1cc; color:var(--navy); }
+      .sticky-btn.signout{ background:#ffc9c2; color:var(--navy); }
+      .sticky-btn svg{ width:16px; height:16px; flex:none; }
+      .sticky-btn.signin svg{ color:#1479c9; }
+      .sticky-btn.create svg{ color:#8a6d00; }
+      .sticky-btn.basket-btn svg{ color:#0a9d58; }
+      .sticky-btn.signout svg{ color:var(--red); }
+      @media (prefers-color-scheme: dark){ .sticky-btn.signin,.sticky-btn.create,.sticky-btn.basket-btn,.sticky-btn.signout{ color:var(--navy); border-color:var(--navy); } }
       .basket-badge{
         background:var(--red); color:#fff; border:2px solid var(--navy); border-radius:999px;
         min-width:1.45rem; height:1.45rem; padding:0 .3rem;
@@ -491,7 +500,7 @@
     <div class="topstrip">
       <div class="wrap">
         <span>📍 Camden Town, London <span class="dot">•</span> Handmade in London <span class="dot">•</span> Posted anywhere in the UK</span>
-        <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">@16bits.shop on Instagram</a>
+        <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener" aria-label="@16bits.shop on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#igGrad)"/><circle cx="17.2" cy="6.8" r="1.1" fill="#d62976" stroke="none"/></svg>@16bits.shop on Instagram</a>
       </div>
     </div>
 
@@ -501,10 +510,10 @@
         <a class="sticky-brand" href="#top" aria-label="16 Bits — back to top"><span class="c1">1</span><span class="c2">6</span> <span class="c3">B</span><span class="c4">ITS</span></a>
         <div class="sticky-actions">
           <span class="sticky-account" id="stickyAccount" hidden></span>
-          <button type="button" class="sticky-btn" id="stickySignIn">Sign in</button>
-          <button type="button" class="sticky-btn create" id="stickyCreate">Create account</button>
-          <button type="button" class="sticky-btn" id="stickySignOut" hidden>Sign out</button>
-          <a class="sticky-btn" href="#basket" aria-label="Basket">
+          <button type="button" class="sticky-btn signin" id="stickySignIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>Sign in</button>
+          <button type="button" class="sticky-btn create" id="stickyCreate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5"/><path d="M19 8v6M16 11h6"/></svg>Create account</button>
+          <button type="button" class="sticky-btn signout" id="stickySignOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button>
+          <a class="sticky-btn basket-btn" href="#basket" aria-label="Basket">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/></svg>
             <span class="basket-word">Basket</span>
             <span class="basket-badge" id="basketCount" hidden></span>
