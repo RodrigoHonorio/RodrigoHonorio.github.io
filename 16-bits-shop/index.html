@@ -857,18 +857,14 @@
               <h3>Your details</h3>
               <div id="accountBox"></div>
               <div id="verifyBox"></div>
-              <div class="auth-tabs" role="tablist" aria-label="Checkout options">
-                <button type="button" id="tabLogin" class="auth-tab active">Sign in</button>
-                <button type="button" id="tabRegister" class="auth-tab">Create account</button>
-              </div>
-              <form id="loginForm">
+              <form id="loginForm" hidden>
                 <div class="field"><label for="liEmail">Email</label>
                   <input id="liEmail" type="email" autocomplete="email" required /></div>
                 <div class="field"><label for="liPassword">Password</label>
                   <input id="liPassword" type="password" autocomplete="current-password" required /></div>
                 <button class="btn btn-navy" type="submit">Sign in</button>
               </form>
-              <form id="registerForm" hidden>
+              <form id="registerForm">
                 <div class="field"><label for="rgName">Full name</label>
                   <input id="rgName" type="text" autocomplete="name" required /></div>
                 <div class="field"><label for="rgEmail">Email</label>
@@ -888,9 +884,14 @@
                   <label><input type="radio" name="rgPromotions" value="yes" /> Yes, email me occasional promotions and news</label><br />
                   <label><input type="radio" name="rgPromotions" value="no" checked /> No, only emails about my orders</label></div>
                 <button class="btn btn-navy" type="submit">Create account</button>
-                <p class="basket-note">We will email you a confirmation link to verify your address — you can shop straight away either way.</p>
+                <p class="basket-note">We will email you a verification link — tap it and the shop opens with you already signed in.</p>
               </form>
-              <p class="basket-note" id="authGate"><strong>An account is needed to order from the website.</strong> Sign in or create your account below — your basket stays saved while you do it.</p>
+              <div id="checkEmailBox" hidden>
+                <p><strong>📧 Check your email to verify your account</strong></p>
+                <p class="basket-note" id="checkEmailText"></p>
+                <p class="basket-note">Tap the “Verify my email” button in that email and the shop opens with you already signed in. Your basket stays saved here. Nothing arrived? Check your spam folder.</p>
+              </div>
+              <p class="basket-note" id="authGate"><strong>An account is needed to order from the website.</strong> Create your account below, or sign in from the top bar — your basket stays saved while you do it.</p>
               <form id="checkoutForm" hidden>
                 <div id="savedAddressBox" hidden>
                   <p><strong>Is this your delivery address?</strong></p>
@@ -979,7 +980,7 @@
             </details>
             <details>
               <summary>Will you confirm my email?</summary>
-              <p>Yes. When you create an account we email you a confirmation link (valid 24 hours) — one tap and your email is verified. If you buy first, the approval email with your PayPal payment link carries a “Confirm my email” button too, and paying confirms your email automatically.</p>
+              <p>Yes. When you create an account we email you a verification link (valid 24 hours) — one tap verifies your email and signs you in straight away. If you buy first, the approval email with your PayPal payment link carries a “Confirm my email” button too, and paying confirms your email automatically.</p>
             </details>
             <details>
               <summary>Do I need an account? Where do you deliver?</summary>
@@ -1328,17 +1329,17 @@ body.drawer-open{overflow:hidden}
   })();
 
   function showTab(which) {
-    ['Login', 'Register'].forEach(function (t) {
-      el('tab' + t).classList.toggle('active', t === which);
-    });
+    // Sem botoes Sign in/Create dentro de Your details (pedido
+    // 14/12/2026): aqui fica so criar conta; quem ja tem conta
+    // entra pelo Sign in da barra fixa do topo.
     el('loginForm').hidden = which !== 'Login' || !!customer;
     el('registerForm').hidden = which !== 'Register' || !!customer;
+    if (which === 'Register' || which === 'Login') {
+      el('checkEmailBox').hidden = true;
+    }
     el('checkoutForm').hidden = !customer;
     el('authGate').hidden = !!customer;
-    document.querySelector('.auth-tabs').hidden = !!customer;
   }
-  el('tabLogin').addEventListener('click', function () { showTab('Login'); });
-  el('tabRegister').addEventListener('click', function () { showTab('Register'); });
   function goToAuth(which) {
     showTab(which);
     openDrawer();
@@ -1424,7 +1425,7 @@ body.drawer-open{overflow:hidden}
       el('coEmail').hidden = false;
       el('emailNote').textContent = 'Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.';
       el('myOrdersBox').textContent = '';
-      showTab('Login');
+      showTab('Register');
     }
   }
 
@@ -1537,12 +1538,18 @@ body.drawer-open{overflow:hidden}
       password: el('rgPassword').value, instagram: el('rgInstagram').value,
       address: el('rgAddress').value, postcode: el('rgPostcode').value,
       phone: el('rgPhone').value, promotions: getPromotions('rg')
-    })}).then(function (data) {
+    }).then(function (data) {
       if (data.ok) {
-        token = data.token; customer = data.customer;
-        localStorage.setItem('16bits-token', token);
-        renderAccount(); loadMe();
-        msg(data.message || ('Account created — welcome to 16 Bits, ' + customer.name + '!'));
+        // Formulario desaparece; so a mensagem de verificar o
+        // e-mail fica. O clique no link loga automaticamente.
+        el('registerForm').hidden = true;
+        el('loginForm').hidden = true;
+        el('authGate').hidden = true;
+        el('checkEmailText').textContent = data.message ||
+          'We sent a verification link to your email.';
+        el('checkEmailBox').hidden = false;
+        el('rgPassword').value = '';
+        msg('Check your email to verify your account.');
       } else { msg(data.error || 'We could not create your account.'); }
     }).catch(function () { msg('We could not reach the shop just now. Please try again.'); });
   });

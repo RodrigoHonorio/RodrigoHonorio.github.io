@@ -35,8 +35,18 @@
           body: JSON.stringify({ token: token })
         }).then(function (r) { return r.json().catch(function () { return {}; }); })
           .then(function (data) {
-            msg.textContent = data.ok ? ('✓ ' + data.message)
-              : (data.error || 'Something went wrong. Please try again.');
+            if (data.ok) {
+              msg.textContent = '✓ ' + data.message;
+              if (data.token) {
+                // Verificou = logado: guarda a sessao (a basket
+                // continua salva neste navegador) e abre a loja.
+                try { localStorage.setItem('16bits-token', data.token); } catch (e) {}
+                msg.textContent += ' Taking you to the shop…';
+                setTimeout(function () { location.href = './'; }, 1200);
+              }
+            } else {
+              msg.textContent = data.error || 'Something went wrong. Please try again.';
+            }
           }).catch(function () {
             msg.textContent = 'We could not reach the shop just now. Please try the link again in a minute.';
           });
