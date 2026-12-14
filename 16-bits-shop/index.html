@@ -177,7 +177,7 @@
       .stickybar .wrap{ display:flex; align-items:center; gap:.55rem; padding:.45rem 0; }
       .sticky-brand{
         font-family:"Press Start 2P",monospace; font-size:.92rem; color:#fff;
-        text-shadow:3px 3px 0 var(--navy); text-decoration:none; white-space:nowrap; margin-right:auto;
+        text-shadow:3px 3px 0 var(--navy); text-decoration:none; white-space:nowrap;
         display:inline-flex; align-items:center; min-height:2.75rem;
       }
       .sticky-brand .c1{ color:#ff4b3e; } .sticky-brand .c2{ color:#2f9dff; }
@@ -503,6 +503,8 @@
     <div class="stickybar">
       <div class="wrap">
         <a class="sticky-brand" href="#top" aria-label="16 Bits — back to top"><span class="c1">1</span><span class="c2">6</span> <span class="c3">B</span><span class="c4">ITS</span></a>
+        <div class="sticky-info"><span>📍 Camden Town, London <span class="dot">•</span> Handmade in London <span class="dot">•</span> Posted anywhere in the UK</span>
+        <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener" aria-label="@16bits.shop on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#igGrad)"/><circle cx="17.2" cy="6.8" r="1.1" fill="#d62976" stroke="none"/></svg>@16bits.shop on Instagram</a></div>
         <div class="sticky-actions">
           <span class="sticky-account" id="stickyAccount" hidden></span>
           <button type="button" class="sticky-btn signin" id="stickySignIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>Sign in</button>
@@ -517,8 +519,6 @@
       </div>
     </div>
 
-    <div class="wrap sticky-info"><span>📍 Camden Town, London <span class="dot">•</span> Handmade in London <span class="dot">•</span> Posted anywhere in the UK</span>
-        <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener" aria-label="@16bits.shop on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#igGrad)"/><circle cx="17.2" cy="6.8" r="1.1" fill="#d62976" stroke="none"/></svg>@16bits.shop on Instagram</a></div>
     <div class="sky" id="top">
     <header class="site">
       <div class="wrap brandrow">
@@ -858,11 +858,10 @@
               <div id="accountBox"></div>
               <div id="verifyBox"></div>
               <div class="auth-tabs" role="tablist" aria-label="Checkout options">
-                <button type="button" id="tabGuest" class="auth-tab active">Guest</button>
-                <button type="button" id="tabLogin" class="auth-tab">Sign in</button>
+                <button type="button" id="tabLogin" class="auth-tab active">Sign in</button>
                 <button type="button" id="tabRegister" class="auth-tab">Create account</button>
               </div>
-              <form id="loginForm" hidden>
+              <form id="loginForm">
                 <div class="field"><label for="liEmail">Email</label>
                   <input id="liEmail" type="email" autocomplete="email" required /></div>
                 <div class="field"><label for="liPassword">Password</label>
@@ -891,14 +890,15 @@
                 <button class="btn btn-navy" type="submit">Create account</button>
                 <p class="basket-note">We will email you a confirmation link to verify your address — you can shop straight away either way.</p>
               </form>
-              <form id="checkoutForm">
+              <p class="basket-note" id="authGate"><strong>An account is needed to order from the website.</strong> Sign in or create your account below — your basket stays saved while you do it.</p>
+              <form id="checkoutForm" hidden>
                 <div id="savedAddressBox" hidden>
                   <p><strong>Is this your delivery address?</strong></p>
                   <p id="savedAddressText"></p>
                   <label><input type="radio" name="addrChoice" value="saved" checked /> Yes, deliver here</label><br />
                   <label><input type="radio" name="addrChoice" value="different" /> No, use a different address for this order</label>
                 </div>
-                <div id="guestFields">
+                <div id="checkoutFields">
                   <div class="field"><label for="coName">Full name</label>
                     <input id="coName" type="text" autocomplete="name" /></div>
                   <div class="field"><label for="coInstagram">Instagram handle (optional)</label>
@@ -939,7 +939,7 @@
           </div>
           <ol class="how">
             <li><span class="k">STEP 1</span><h3>Pick your piece</h3><p>Use the arrows on the photo at the top to browse the products, tap a photo (or “Add to basket”) and it lands in your basket — or order by DM to <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">@16bits.shop</a>.</p></li>
-            <li><span class="k">STEP 2</span><h3>Check your basket &amp; details</h3><p>Open the basket, set the quantities, then add your full name, email, UK delivery address with postcode, and tell us yes or no to occasional promotions. Send the proposal — no payment yet.</p></li>
+            <li><span class="k">STEP 2</span><h3>Check your basket &amp; details</h3><p>Open the basket, set the quantities, then sign in or create your account (full name, email, UK delivery address with postcode, and yes or no to occasional promotions). Send the proposal — no payment yet.</p></li>
             <li><span class="k">STEP 3</span><h3>Rodrigo approves, you pay</h3><p>Rodrigo checks every proposal personally. Once he approves it, we email you a PayPal payment link for the exact total — pay by card, no PayPal account needed.</p></li>
             <li><span class="k">STEP 4</span><h3>Made &amp; posted to you</h3><p>Your piece is made in 1 working day and posted from Camden Town, London, by Royal Mail Tracked 48 — delivery usually takes 2–3 working days. Level complete.</p></li>
           </ol>
@@ -979,11 +979,11 @@
             </details>
             <details>
               <summary>Will you confirm my email?</summary>
-              <p>Yes. When you create an account we email you a confirmation link (valid 24 hours) — one tap and your email is verified. If you buy first, the approval email with your PayPal payment link carries a “Confirm my email” button too, and paying confirms your email automatically. Guests can always buy without verifying first.</p>
+              <p>Yes. When you create an account we email you a confirmation link (valid 24 hours) — one tap and your email is verified. If you buy first, the approval email with your PayPal payment link carries a “Confirm my email” button too, and paying confirms your email automatically.</p>
             </details>
             <details>
               <summary>Do I need an account? Where do you deliver?</summary>
-              <p>No account needed — guest checkout works fine, and creating an account just saves your address for next time. We deliver anywhere in the UK only.</p>
+              <p>Yes — ordering from the website needs an account, so we can keep your delivery details and order history together. Creating one is free and takes a minute. You can also order by Instagram DM. We deliver anywhere in the UK only.</p>
             </details>
           </div>
         </div>
@@ -1110,11 +1110,11 @@
 .order-box{border:3px solid #101838;background:#eaf7ff;padding:.8rem;margin-top:.8rem}
 
 .sticky-btn[hidden],.sticky-account[hidden]{display:none !important}
-.sticky-info{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;align-items:center;justify-content:space-between;padding:0 0 .45rem;color:#fff;font-weight:800;font-size:.84rem;text-shadow:1px 1px 0 rgba(16,24,56,.45)}
+.sticky-info{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:.1rem 1rem;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:.8rem;line-height:1.35;text-shadow:1px 1px 0 rgba(16,24,56,.45)}
 .sticky-info .dot{color:var(--yellow)}
 .sticky-info a{color:#fff;text-decoration-color:var(--pink);text-underline-offset:3px;display:inline-flex;align-items:center;gap:.35rem;min-height:2rem}
 .sticky-info a svg{width:16px;height:16px;flex:none}
-@media(max-width:640px){.sticky-info{font-size:.74rem;justify-content:center;text-align:center;padding-bottom:.4rem}}
+@media(max-width:900px){.stickybar .wrap{flex-wrap:wrap}.sticky-info{order:3;flex-basis:100%;font-size:.74rem;padding-bottom:.35rem}}
 .basket-stack{display:flex;flex-direction:column;gap:1.2rem}
 .drawer-overlay{position:fixed;inset:0;background:rgba(16,24,56,.55);z-index:90}
 .basket-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(480px,100vw);background:var(--paper-2);z-index:95;overflow-y:auto;padding:1rem 1rem 2rem;transform:translateX(105%);transition:transform .25s ease;border-left:4px solid var(--navy);box-shadow:-8px 0 0 rgba(16,24,56,.25)}
@@ -1139,6 +1139,23 @@ body.drawer-open{overflow:hidden}
 .car-dots button{width:16px;height:16px;border-radius:999px;border:3px solid var(--navy);background:#fff;cursor:pointer;padding:0}
 .car-dots button[aria-selected="true"]{background:var(--yellow)}
 @media(max-width:640px){.carousel .car-prev{left:.3rem}.carousel .car-next{right:.3rem}.basket-drawer{width:100vw}}
+
+/* section carousels: 2 cards per view, 1 on phones */
+.sec-carousel{position:relative}
+.sec-viewport{overflow:hidden}
+.sec-track{display:flex;gap:1.5rem;transition:transform .35s ease;align-items:stretch}
+.sec-track>*{flex:0 0 calc(50% - .75rem);min-width:0}
+.sec-arrow{position:absolute;top:38%;z-index:5;width:48px;height:48px;border-radius:999px;background:var(--yellow);border:3px solid var(--navy);box-shadow:3px 3px 0 var(--navy);font-size:1.8rem;font-weight:900;color:var(--navy);cursor:pointer;line-height:1}
+.sec-arrow.prev{left:-.7rem}.sec-arrow.next{right:-.7rem}
+.sec-arrow:disabled{opacity:.35;cursor:default;box-shadow:none}
+.sec-arrow:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+.product .ph img.main{cursor:pointer}
+@media(max-width:760px){.sec-track>*{flex-basis:100%}.sec-arrow.prev{left:.3rem}.sec-arrow.next{right:.3rem}}
+/* form labels below the field (RODRIGO 14/12) */
+.field{display:flex;flex-direction:column}
+.field>input,.field>select,.field>textarea{order:1}
+.field>label[for]{order:2;margin:.35rem 0 0}
+.field>.basket-note{order:3}
 
 </style>
 <script>
@@ -1311,14 +1328,15 @@ body.drawer-open{overflow:hidden}
   })();
 
   function showTab(which) {
-    ['Guest', 'Login', 'Register'].forEach(function (t) {
+    ['Login', 'Register'].forEach(function (t) {
       el('tab' + t).classList.toggle('active', t === which);
     });
-    el('loginForm').hidden = which !== 'Login';
-    el('registerForm').hidden = which !== 'Register';
-    el('checkoutForm').hidden = false;
+    el('loginForm').hidden = which !== 'Login' || !!customer;
+    el('registerForm').hidden = which !== 'Register' || !!customer;
+    el('checkoutForm').hidden = !customer;
+    el('authGate').hidden = !!customer;
+    document.querySelector('.auth-tabs').hidden = !!customer;
   }
-  el('tabGuest').addEventListener('click', function () { showTab('Guest'); });
   el('tabLogin').addEventListener('click', function () { showTab('Login'); });
   el('tabRegister').addEventListener('click', function () { showTab('Register'); });
   function goToAuth(which) {
@@ -1379,7 +1397,7 @@ body.drawer-open{overflow:hidden}
       el('coPhone').value = customer.phone || '';
       setPromotions('co', customer.promotions);
       el('savedAddressBox').hidden = true;
-      el('guestFields').hidden = false;
+      el('checkoutFields').hidden = false;
       el('coEmail').hidden = false;
       el('emailNote').textContent = 'Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address. Correcting anything here saves it to your account.';
       var vp = document.createElement('p');
@@ -1399,20 +1417,21 @@ body.drawer-open{overflow:hidden}
         vp.appendChild(resend);
         vbox.appendChild(vp);
       }
-      showTab('Guest');
+      showTab('Login');
     } else {
       el('savedAddressBox').hidden = true;
-      el('guestFields').hidden = false;
+      el('checkoutFields').hidden = false;
       el('coEmail').hidden = false;
       el('emailNote').textContent = 'Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.';
       el('myOrdersBox').textContent = '';
+      showTab('Login');
     }
   }
 
   document.querySelectorAll('input[name="addrChoice"]').forEach(function (radio) {
     radio.addEventListener('change', function () {
-      el('guestFields').hidden = radio.value === 'saved' && radio.checked ? true : false;
-      if (radio.value === 'different' && radio.checked) el('guestFields').hidden = false;
+      el('checkoutFields').hidden = radio.value === 'saved' && radio.checked ? true : false;
+      if (radio.value === 'different' && radio.checked) el('checkoutFields').hidden = false;
     });
   });
 
@@ -1530,6 +1549,7 @@ body.drawer-open{overflow:hidden}
 
   el('checkoutForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (!customer) { showTab('Register'); msg('Please create an account or sign in first — your basket is saved.'); return; }
     var items = Object.keys(basket).filter(function (id) { return CATALOG[id] && basket[id] > 0; })
       .map(function (id) { return { id: id, qty: basket[id] }; });
     if (!items.length) { msg('Your basket is empty — add something first.'); return; }
@@ -1566,6 +1586,57 @@ body.drawer-open{overflow:hidden}
         el('sendProposalBtn').disabled = false;
         msg('We could not reach the shop just now. Please try again, or message us on Instagram @16bits.shop.');
       });
+  });
+
+  // Section carousels: 2 cards per view (1 on phones), arrows, keyboard.
+  document.querySelectorAll('#keychains .products, #prints .prints-grid, #shirts .soon-band, #robotics .soon-band').forEach(function (grid) {
+    var slides = Array.prototype.slice.call(grid.children).filter(function (n) {
+      return n.classList.contains('product') || n.classList.contains('soon-band');
+    });
+    if (!slides.length) return;
+    var parent = grid.parentNode;
+    // Non-product panels (e.g. custom info) stay below the carousel.
+    Array.prototype.slice.call(grid.children).forEach(function (n) {
+      if (slides.indexOf(n) === -1) parent.insertBefore(n, grid.nextSibling);
+    });
+    var wrap = document.createElement('div'); wrap.className = 'sec-carousel';
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', 'Products carousel');
+    var view = document.createElement('div'); view.className = 'sec-viewport';
+    grid.className = 'sec-track';
+    parent.insertBefore(wrap, grid); view.appendChild(grid); wrap.appendChild(view);
+    var prev = document.createElement('button'), next = document.createElement('button');
+    prev.type = next.type = 'button';
+    prev.className = 'sec-arrow prev'; next.className = 'sec-arrow next';
+    prev.textContent = '\u2039'; next.textContent = '\u203a';
+    prev.setAttribute('aria-label', 'Previous products');
+    next.setAttribute('aria-label', 'Next products');
+    wrap.appendChild(prev); wrap.appendChild(next);
+    var idx = 0;
+    function perView() { return window.innerWidth <= 760 ? 1 : 2; }
+    function maxIdx() { return Math.max(0, slides.length - perView()); }
+    function update() {
+      idx = Math.min(Math.max(0, idx), maxIdx());
+      var w = slides[0].getBoundingClientRect().width;
+      var gap = parseFloat(getComputedStyle(grid).columnGap) || 24;
+      grid.style.transform = 'translateX(' + (-idx * (w + gap)) + 'px)';
+      prev.disabled = idx <= 0; next.disabled = idx >= maxIdx();
+      var hide = slides.length <= perView();
+      prev.hidden = next.hidden = hide;
+    }
+    prev.addEventListener('click', function () { idx--; update(); });
+    next.addEventListener('click', function () { idx++; update(); });
+    wrap.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowLeft') { idx--; update(); }
+      if (ev.key === 'ArrowRight') { idx++; update(); }
+    });
+    window.addEventListener('resize', update);
+    slides.forEach(function (card) {
+      var img = card.querySelector('img.main');
+      var btn = card.querySelector('[data-add]');
+      if (img && btn) img.addEventListener('click', function () { addToBasket(btn.getAttribute('data-add')); });
+    });
+    update();
   });
 
   renderBasket();
