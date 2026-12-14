@@ -27,6 +27,7 @@
     <script>
       (function () {
         var token = new URLSearchParams(location.search).get('token') || '';
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
         var msg = document.getElementById('msg');
         if (!token) { msg.textContent = 'This confirmation link is missing its code. Sign in and ask for a new one from your basket.'; return; }
         fetch('https://goldfish-discuss-dosage.ngrok-free.dev/loja/api/verify-email', {
