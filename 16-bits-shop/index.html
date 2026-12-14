@@ -868,6 +868,8 @@
                 <div class="field" id="emailField"><label for="coEmail">Email for your payment link</label>
                   <input id="coEmail" type="email" autocomplete="email" placeholder="you@example.com" />
                   <p class="basket-note" id="emailNote">Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.</p></div>
+                <div class="field"><label><input id="coPromotions" type="checkbox" /> Yes, email me occasional promotions and news from 16 Bits</label>
+                  <p class="basket-note">Optional — leave unticked and we will only email about your order.</p></div>
                 <div class="field"><label for="coObs">Notes for Rodrigo (optional)</label>
                   <input id="coObs" type="text" placeholder="Anything we should know?" /></div>
                 <button class="btn btn-red" type="submit" id="sendProposalBtn">Send proposal to Rodrigo</button>
@@ -950,7 +952,7 @@
             </details>
             <details>
               <summary>How do I pay?</summary>
-              <p>By PayPal — once Rodrigo has approved your proposal, we email you the payment link (or send it in the DMs if you ordered there). T-shirts don't need approval: the link appears straight away.</p>
+              <p>By PayPal — once Rodrigo has approved your proposal, we email you the payment link (or send it in the DMs if you ordered there). T-shirts also go for Rodrigo's approval first, like everything else.</p>
             </details>
             <details>
               <summary>Can I order both guards?</summary>
@@ -1352,7 +1354,7 @@
     if (!items.length) { msg('Your basket is empty — add something first.'); return; }
     var useSaved = customer && document.querySelector('input[name="addrChoice"]:checked')
       && document.querySelector('input[name="addrChoice"]:checked').value === 'saved';
-    var details = { observations: el('coObs').value, email: customer ? customer.email : el('coEmail').value };
+    var details = { observations: el('coObs').value, email: customer ? customer.email : el('coEmail').value, promotions: el('coPromotions').checked };
     if (!useSaved) {
       details.name = el('coName').value;
       details.instagram = el('coInstagram').value;
