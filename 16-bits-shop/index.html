@@ -868,6 +868,9 @@
                 <div class="field" id="emailField"><label for="coEmail">Email for your payment link</label>
                   <input id="coEmail" type="email" autocomplete="email" placeholder="you@example.com" />
                   <p class="basket-note" id="emailNote">Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.</p></div>
+                <div class="field"><label for="coPhone">Mobile number (optional)</label>
+                  <input id="coPhone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" />
+                  <p class="basket-note">Optional — it only pre-fills the PayPal payment page so you type less. Leave it blank if you prefer.</p></div>
                 <div class="field"><label><input id="coPromotions" type="checkbox" /> Yes, email me occasional promotions and news from 16 Bits</label>
                   <p class="basket-note">Optional — leave unticked and we will only email about your order.</p></div>
                 <div class="field"><label for="coObs">Notes for Rodrigo (optional)</label>
@@ -1354,7 +1357,7 @@
     if (!items.length) { msg('Your basket is empty — add something first.'); return; }
     var useSaved = customer && document.querySelector('input[name="addrChoice"]:checked')
       && document.querySelector('input[name="addrChoice"]:checked').value === 'saved';
-    var details = { observations: el('coObs').value, email: customer ? customer.email : el('coEmail').value, promotions: el('coPromotions').checked };
+    var details = { observations: el('coObs').value, email: customer ? customer.email : el('coEmail').value, promotions: el('coPromotions').checked, phone: el('coPhone').value };
     if (!useSaved) {
       details.name = el('coName').value;
       details.instagram = el('coInstagram').value;
