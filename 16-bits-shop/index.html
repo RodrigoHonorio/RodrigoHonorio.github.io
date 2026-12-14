@@ -497,12 +497,7 @@
     </style>
   </head>
   <body>
-    <div class="topstrip">
-      <div class="wrap">
-        <span>📍 Camden Town, London <span class="dot">•</span> Handmade in London <span class="dot">•</span> Posted anywhere in the UK</span>
-        <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener" aria-label="@16bits.shop on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#igGrad)"/><circle cx="17.2" cy="6.8" r="1.1" fill="#d62976" stroke="none"/></svg>@16bits.shop on Instagram</a>
-      </div>
-    </div>
+    
 
 
     <div class="stickybar">
@@ -522,6 +517,8 @@
       </div>
     </div>
 
+    <div class="wrap sticky-info"><span>📍 Camden Town, London <span class="dot">•</span> Handmade in London <span class="dot">•</span> Posted anywhere in the UK</span>
+        <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener" aria-label="@16bits.shop on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#igGrad)"/><circle cx="17.2" cy="6.8" r="1.1" fill="#d62976" stroke="none"/></svg>@16bits.shop on Instagram</a></div>
     <div class="sky" id="top">
     <header class="site">
       <div class="wrap brandrow">
@@ -859,6 +856,7 @@
             <div class="basket-card">
               <h3>Your details</h3>
               <div id="accountBox"></div>
+              <div id="verifyBox"></div>
               <div class="auth-tabs" role="tablist" aria-label="Checkout options">
                 <button type="button" id="tabGuest" class="auth-tab active">Guest</button>
                 <button type="button" id="tabLogin" class="auth-tab">Sign in</button>
@@ -884,7 +882,14 @@
                   <input id="rgAddress" type="text" autocomplete="street-address" placeholder="House number and street, town" required /></div>
                 <div class="field"><label for="rgPostcode">Postcode</label>
                   <input id="rgPostcode" type="text" autocomplete="postal-code" placeholder="e.g. NW1 8AB" required /></div>
+                <div class="field"><label for="rgPhone">Mobile number (optional)</label>
+                  <input id="rgPhone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" />
+                  <p class="basket-note">Optional — it only pre-fills the PayPal payment page so you type less.</p></div>
+                <div class="field"><label>Promotions by email?</label><br />
+                  <label><input type="radio" name="rgPromotions" value="yes" /> Yes, email me occasional promotions and news</label><br />
+                  <label><input type="radio" name="rgPromotions" value="no" checked /> No, only emails about my orders</label></div>
                 <button class="btn btn-navy" type="submit">Create account</button>
+                <p class="basket-note">We will email you a confirmation link to verify your address — you can shop straight away either way.</p>
               </form>
               <form id="checkoutForm">
                 <div id="savedAddressBox" hidden>
@@ -909,8 +914,9 @@
                 <div class="field"><label for="coPhone">Mobile number (optional)</label>
                   <input id="coPhone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" />
                   <p class="basket-note">Optional — it only pre-fills the PayPal payment page so you type less. Leave it blank if you prefer.</p></div>
-                <div class="field"><label><input id="coPromotions" type="checkbox" /> Yes, email me occasional promotions and news from 16 Bits</label>
-                  <p class="basket-note">Optional — leave unticked and we will only email about your order.</p></div>
+                <div class="field"><label>Promotions by email?</label><br />
+                  <label><input type="radio" name="coPromotions" value="yes" /> Yes, email me occasional promotions and news from 16 Bits</label><br />
+                  <label><input type="radio" name="coPromotions" value="no" checked /> No, only emails about my order</label></div>
                 <div class="field"><label for="coObs">Notes for Rodrigo (optional)</label>
                   <input id="coObs" type="text" placeholder="Anything we should know?" /></div>
                 <button class="btn btn-red" type="submit" id="sendProposalBtn">Send proposal to Rodrigo</button>
@@ -970,6 +976,10 @@
             <details>
               <summary>Are T-shirts available? What about robotics kits?</summary>
               <p>T-shirts are available now: £19.99 including UK postage, one price for any design, print-on-demand. Add one to your basket and tell us the design and size in the notes. Robotics kits are still in preparation — follow <a href="https://www.instagram.com/16bits.shop/" target="_blank" rel="noopener">@16bits.shop</a> for the first kits.</p>
+            </details>
+            <details>
+              <summary>Will you confirm my email?</summary>
+              <p>Yes. When you create an account we email you a confirmation link (valid 24 hours) — one tap and your email is verified. If you buy first, the approval email with your PayPal payment link carries a “Confirm my email” button too, and paying confirms your email automatically. Guests can always buy without verifying first.</p>
             </details>
             <details>
               <summary>Do I need an account? Where do you deliver?</summary>
@@ -1098,6 +1108,13 @@
 .auth-tab.active{background:#ffd83d}
 #basketMsg{font-weight:bold}
 .order-box{border:3px solid #101838;background:#eaf7ff;padding:.8rem;margin-top:.8rem}
+
+.sticky-btn[hidden],.sticky-account[hidden]{display:none !important}
+.sticky-info{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;align-items:center;justify-content:space-between;padding:0 0 .45rem;color:#fff;font-weight:800;font-size:.84rem;text-shadow:1px 1px 0 rgba(16,24,56,.45)}
+.sticky-info .dot{color:var(--yellow)}
+.sticky-info a{color:#fff;text-decoration-color:var(--pink);text-underline-offset:3px;display:inline-flex;align-items:center;gap:.35rem;min-height:2rem}
+.sticky-info a svg{width:16px;height:16px;flex:none}
+@media(max-width:640px){.sticky-info{font-size:.74rem;justify-content:center;text-align:center;padding-bottom:.4rem}}
 .basket-stack{display:flex;flex-direction:column;gap:1.2rem}
 .drawer-overlay{position:fixed;inset:0;background:rgba(16,24,56,.55);z-index:90}
 .basket-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(480px,100vw);background:var(--paper-2);z-index:95;overflow-y:auto;padding:1rem 1rem 2rem;transform:translateX(105%);transition:transform .25s ease;border-left:4px solid var(--navy);box-shadow:-8px 0 0 rgba(16,24,56,.25)}
@@ -1299,8 +1316,7 @@ body.drawer-open{overflow:hidden}
     });
     el('loginForm').hidden = which !== 'Login';
     el('registerForm').hidden = which !== 'Register';
-    el('checkoutForm').hidden = which !== 'Guest' && !customer;
-    if (customer) el('checkoutForm').hidden = false;
+    el('checkoutForm').hidden = false;
   }
   el('tabGuest').addEventListener('click', function () { showTab('Guest'); });
   el('tabLogin').addEventListener('click', function () { showTab('Login'); });
@@ -1332,10 +1348,21 @@ body.drawer-open{overflow:hidden}
     });
   }
 
+  function setPromotions(prefix, yes) {
+    document.querySelectorAll('input[name="' + prefix + 'Promotions"]').forEach(function (r) {
+      r.checked = (r.value === 'yes') === !!yes;
+    });
+  }
+  function getPromotions(prefix) {
+    var r = document.querySelector('input[name="' + prefix + 'Promotions"]:checked');
+    return !!r && r.value === 'yes';
+  }
   function renderAccount() {
     renderStickyAccount();
     var box = el('accountBox');
     box.textContent = '';
+    var vbox = el('verifyBox');
+    vbox.textContent = '';
     if (customer) {
       var p = document.createElement('p');
       p.textContent = 'Signed in as ' + customer.name + ' (' + customer.email + '). ';
@@ -1343,11 +1370,35 @@ body.drawer-open{overflow:hidden}
       out.type = 'button'; out.className = 'auth-tab'; out.textContent = 'Sign out';
       out.addEventListener('click', doLogout);
       p.appendChild(out); box.appendChild(p);
-      el('savedAddressBox').hidden = false;
-      el('savedAddressText').textContent = customer.name + ', ' + customer.address + ', ' + customer.postcode;
-      el('guestFields').hidden = true;
-      el('coEmail').hidden = true;
-      el('emailNote').textContent = 'Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to ' + customer.email + '.';
+      // Full purchase form, pre-filled from the account, editable.
+      el('coName').value = customer.name || '';
+      el('coInstagram').value = customer.instagram || '';
+      el('coAddress').value = customer.address || '';
+      el('coPostcode').value = customer.postcode || '';
+      el('coEmail').value = customer.email || '';
+      el('coPhone').value = customer.phone || '';
+      setPromotions('co', customer.promotions);
+      el('savedAddressBox').hidden = true;
+      el('guestFields').hidden = false;
+      el('coEmail').hidden = false;
+      el('emailNote').textContent = 'Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address. Correcting anything here saves it to your account.';
+      var vp = document.createElement('p');
+      vp.className = 'basket-note';
+      if (customer.emailVerified) {
+        vp.textContent = '✓ Email confirmed.';
+        vbox.appendChild(vp);
+      } else {
+        vp.textContent = 'Your email is not confirmed yet — check your inbox for our confirmation link (it does not stop you shopping). ';
+        var resend = document.createElement('button');
+        resend.type = 'button'; resend.className = 'auth-tab'; resend.textContent = 'Resend confirmation email';
+        resend.addEventListener('click', function () {
+          api('/resend-verification', { method: 'POST', body: '{}' }).then(function (data) {
+            msg(data.message || data.error || 'Please try again.');
+          }).catch(function () { msg('We could not reach the shop just now.'); });
+        });
+        vp.appendChild(resend);
+        vbox.appendChild(vp);
+      }
       showTab('Guest');
     } else {
       el('savedAddressBox').hidden = true;
@@ -1465,13 +1516,14 @@ body.drawer-open{overflow:hidden}
     api('/register', { method: 'POST', body: JSON.stringify({
       name: el('rgName').value, email: el('rgEmail').value,
       password: el('rgPassword').value, instagram: el('rgInstagram').value,
-      address: el('rgAddress').value, postcode: el('rgPostcode').value
+      address: el('rgAddress').value, postcode: el('rgPostcode').value,
+      phone: el('rgPhone').value, promotions: getPromotions('rg')
     })}).then(function (data) {
       if (data.ok) {
         token = data.token; customer = data.customer;
         localStorage.setItem('16bits-token', token);
         renderAccount(); loadMe();
-        msg('Account created — welcome to 16 Bits, ' + customer.name + '!');
+        msg(data.message || ('Account created — welcome to 16 Bits, ' + customer.name + '!'));
       } else { msg(data.error || 'We could not create your account.'); }
     }).catch(function () { msg('We could not reach the shop just now. Please try again.'); });
   });
@@ -1481,14 +1533,21 @@ body.drawer-open{overflow:hidden}
     var items = Object.keys(basket).filter(function (id) { return CATALOG[id] && basket[id] > 0; })
       .map(function (id) { return { id: id, qty: basket[id] }; });
     if (!items.length) { msg('Your basket is empty — add something first.'); return; }
-    var useSaved = customer && document.querySelector('input[name="addrChoice"]:checked')
-      && document.querySelector('input[name="addrChoice"]:checked').value === 'saved';
-    var details = { observations: el('coObs').value, email: customer ? customer.email : el('coEmail').value, promotions: el('coPromotions').checked, phone: el('coPhone').value };
+    var useSaved = false;
+    var details = { observations: el('coObs').value, email: el('coEmail').value, promotions: getPromotions('co'), phone: el('coPhone').value };
     if (!useSaved) {
       details.name = el('coName').value;
       details.instagram = el('coInstagram').value;
       details.address = el('coAddress').value;
       details.postcode = el('coPostcode').value;
+    }
+    if (customer) {
+      api('/profile', { method: 'POST', body: JSON.stringify({
+        name: el('coName').value, instagram: el('coInstagram').value,
+        address: el('coAddress').value, postcode: el('coPostcode').value,
+        email: el('coEmail').value, phone: el('coPhone').value,
+        promotions: getPromotions('co')
+      })}).then(function (data) { if (data.ok && data.customer) { customer = data.customer; renderAccount(); } }).catch(function () {});
     }
     el('sendProposalBtn').disabled = true;
     msg('Sending your proposal to Rodrigo…');
