@@ -908,11 +908,11 @@
                 <p class="basket-note">We will email you a verification link — tap it and the shop opens with you already signed in.</p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p>
               </form>
               <div id="checkEmailBox" hidden>
-                <p><strong>📧 Check your email to verify your account</strong></p>
+                <p style="font-size:1.6rem"><strong>✅ Registration sent!</strong></p><p style="font-size:1.2rem"><strong>📧 We sent you a verification email.</strong></p><p>Please check your <strong>inbox</strong> and tap the verification link.</p>
                 <p class="basket-note" id="checkEmailText"></p>
                 <p class="basket-note">Tap the “Verify my email” button in that email and the shop opens with you already signed in. Your basket stays saved here.</p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p>
                 <p><button type="button" class="auth-link" id="resendVerifyBtn">Send the confirmation email again</button></p>
-                <p class="basket-note">Typed the wrong email? <button type="button" class="auth-link" id="wrongEmailBtn">Go back and correct it</button></p>
+                <p><button type="button" class="btn btn-navy" id="checkEmailCloseBtn">Done — back to the shop</button></p><p class="basket-note">Typed the wrong email? <button type="button" class="auth-link" id="wrongEmailBtn">Go back and correct it</button></p>
               </div>
               <p class="basket-note" id="authGate"><strong>An account is needed to order from the website.</strong> Create your account below, or sign in from the top bar — your basket stays saved while you do it.</p>
               <form id="checkoutForm" hidden>
@@ -1163,6 +1163,23 @@ body.drawer-open{overflow:hidden}
 .car-dots{display:flex;gap:.45rem;justify-content:center;margin-top:.7rem}
 .car-dots button{width:16px;height:16px;border-radius:999px;border:3px solid var(--navy);background:#fff;cursor:pointer;padding:0}
 .car-dots button[aria-selected="true"]{background:var(--yellow)}
+
+/* Auth grande no centro (15/12/2026): cadastro/login nao fica apertado no canto */
+.basket-drawer.auth-mode{top:50%;left:50%;right:auto;width:min(880px,96vw);height:auto;max-height:94dvh;transform:translate(-50%,-46%);opacity:0;border:4px solid var(--navy);box-shadow:10px 10px 0 rgba(16,24,56,.35);padding:1.4rem 1.6rem 1.8rem}
+.basket-drawer.auth-mode.open{transform:translate(-50%,-50%);opacity:1}
+.basket-drawer.auth-mode .drawer-intro,.basket-drawer.auth-mode .basket-stack>.basket-card:first-child{display:none}
+.basket-drawer.auth-mode .basket-card{box-shadow:none;padding:1.4rem}
+.basket-drawer.auth-mode .basket-card h3{font-size:1.5rem;margin-bottom:1rem}
+.basket-drawer.auth-mode #registerForm,.basket-drawer.auth-mode #loginForm,.basket-drawer.auth-mode #forgotForm{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;align-items:start}
+.basket-drawer.auth-mode #registerForm[hidden],.basket-drawer.auth-mode #loginForm[hidden],.basket-drawer.auth-mode #forgotForm[hidden]{display:none}
+.basket-drawer.auth-mode .field{margin:0}
+.basket-drawer.auth-mode .field input{width:100%;min-height:52px;font-size:1.05rem;padding:.7rem .8rem;box-sizing:border-box}
+.basket-drawer.auth-mode .field label{font-size:1rem;font-weight:800}
+.basket-drawer.auth-mode #registerForm .btn,.basket-drawer.auth-mode #loginForm .btn,.basket-drawer.auth-mode #forgotForm .btn{grid-column:1/-1;min-height:56px;font-size:1.1rem;justify-content:center}
+.basket-drawer.auth-mode .spam-warning,.basket-drawer.auth-mode .basket-note{grid-column:1/-1}
+.basket-drawer.auth-mode #checkEmailBox{font-size:1.1rem;padding:1rem}
+@media(max-width:640px){.basket-drawer.auth-mode{width:96vw;max-height:96dvh;padding:.8rem}.basket-drawer.auth-mode #registerForm,.basket-drawer.auth-mode #loginForm,.basket-drawer.auth-mode #forgotForm{grid-template-columns:1fr}.basket-drawer.auth-mode .basket-card{padding:1rem}}
+
 @media(max-width:640px){.carousel .car-prev{left:.3rem}.carousel .car-next{right:.3rem}.basket-drawer{width:100vw}}
 
 /* section carousels: 2 cards per view, 1 on phones */
@@ -1273,13 +1290,16 @@ body.drawer-open{overflow:hidden}
 
   // Basket drawer (everything basket lives here now)
   var drawer = el('basketDrawer'), overlay = el('drawerOverlay'), lastFocus = null;
-  function openDrawer() {
+  function openDrawer(authMode) {
+    drawer.classList.toggle('auth-mode', !!authMode);
+    el('drawerTitle').textContent = authMode ? 'Your account' : 'Your Basket';
     lastFocus = document.activeElement;
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
     overlay.hidden = false; document.body.classList.add('drawer-open');
     el('drawerClose').focus();
   }
   function closeDrawer() {
+    drawer.classList.remove('auth-mode');
     drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
     overlay.hidden = true; document.body.classList.remove('drawer-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1368,7 +1388,8 @@ body.drawer-open{overflow:hidden}
   }
   function goToAuth(which) {
     showTab(which);
-    openDrawer();
+    openDrawer(true);
+    var f = which==='Register' ? el('rgName') : el('liEmail'); if(f) setTimeout(function(){f.focus();},80);
   }
   if (el('stickySignIn')) el('stickySignIn').addEventListener('click', function () { goToAuth('Login'); });
   if (el('stickyCreate')) el('stickyCreate').addEventListener('click', function () { goToAuth('Register'); });
@@ -1603,6 +1624,7 @@ body.drawer-open{overflow:hidden}
   el('loginResendBtn').addEventListener('click', function () {
     resendVerification(el('liEmail').value.trim(), el('loginResendBtn'));
   });
+  if(el('checkEmailCloseBtn')) el('checkEmailCloseBtn').addEventListener('click', closeDrawer);
   el('wrongEmailBtn').addEventListener('click', function () {
     showTab('Register'); el('rgEmail').focus();
   });
