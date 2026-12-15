@@ -872,12 +872,12 @@
                   <button type="button" class="pw-toggle" data-pw="liPassword" aria-label="Show password">Show</button></div></div>
                 <button class="btn btn-navy" type="submit" id="loginBtn">Sign in</button>
                 <p><button type="button" class="auth-link" id="forgotLink">Forgot your password?</button></p>
-                <p id="loginVerifyBox" hidden>Your email still needs confirming.
-                  <button type="button" class="auth-link" id="loginResendBtn">Send me a new confirmation link</button></p>
+                <div id="loginVerifyBox" hidden><p>Your email still needs confirming.
+                  <button type="button" class="auth-link" id="loginResendBtn">Send me a new confirmation link</button></p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p></div>
               </form>
               <form id="forgotForm" hidden novalidate>
                 <p><strong>Forgot your password?</strong></p>
-                <p class="basket-note">Tell us your account email and we will send a link to set a new password. The link works once and lasts 1 hour.</p>
+                <p class="basket-note">Tell us your account email and we will send a link to set a new password. The link works once and lasts 1 hour.</p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p>
                 <div class="field"><label for="fpEmail">Email</label>
                   <input id="fpEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required /></div>
                 <button class="btn btn-navy" type="submit" id="forgotBtn">Email me a reset link</button>
@@ -905,12 +905,12 @@
                   <label><input type="radio" name="rgPromotions" value="yes" /> Yes, email me occasional promotions and news</label><br />
                   <label><input type="radio" name="rgPromotions" value="no" checked /> No, only emails about my orders</label></div>
                 <button class="btn btn-navy" type="submit" id="registerBtn">Create account</button>
-                <p class="basket-note">We will email you a verification link — tap it and the shop opens with you already signed in.</p>
+                <p class="basket-note">We will email you a verification link — tap it and the shop opens with you already signed in.</p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p>
               </form>
               <div id="checkEmailBox" hidden>
                 <p><strong>📧 Check your email to verify your account</strong></p>
                 <p class="basket-note" id="checkEmailText"></p>
-                <p class="basket-note">Tap the “Verify my email” button in that email and the shop opens with you already signed in. Your basket stays saved here. Nothing arrived? Check your spam folder.</p>
+                <p class="basket-note">Tap the “Verify my email” button in that email and the shop opens with you already signed in. Your basket stays saved here.</p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p>
                 <p><button type="button" class="auth-link" id="resendVerifyBtn">Send the confirmation email again</button></p>
                 <p class="basket-note">Typed the wrong email? <button type="button" class="auth-link" id="wrongEmailBtn">Go back and correct it</button></p>
               </div>
@@ -934,7 +934,7 @@
                 </div>
                 <div class="field" id="emailField"><label for="coEmail">Email for your payment link</label>
                   <input id="coEmail" type="email" autocomplete="email" placeholder="you@example.com" />
-                  <p class="basket-note" id="emailNote">Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.</p></div>
+                  <p class="basket-note" id="emailNote">Your order goes for approval first — once Rodrigo approves it, usually within a few minutes, we email the payment link to this address.</p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p></div>
                 <div class="field"><label for="coPhone">Mobile number (optional)</label>
                   <input id="coPhone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" />
                   <p class="basket-note">Optional — it only pre-fills the payment page so you type less. Leave it blank if you prefer.</p></div>
@@ -944,7 +944,7 @@
                 <div class="field"><label for="coObs">Notes for Rodrigo (optional)</label>
                   <input id="coObs" type="text" placeholder="Anything we should know?" /></div>
                 <button class="btn btn-red" type="submit" id="sendProposalBtn">Send proposal to Rodrigo</button>
-                <p class="basket-note">No payment yet — Rodrigo checks your proposal first. Once he approves it, we email you the payment link (it also appears below).</p>
+                <p class="basket-note">No payment yet — Rodrigo checks your proposal first. Once he approves it, we email you the payment link (it also appears below).</p><p class="spam-warning">⚠️ <strong>IMPORTANT:</strong> Please also check your <strong>SPAM folder</strong> — our email sometimes lands there.</p>
               </form>
               <p id="basketMsg" role="status" aria-live="polite"></p>
               <div id="orderStatusBox"></div>
@@ -1127,6 +1127,7 @@
 .basket-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:2px dashed #bcd9f5}
 .basket-row .qty button{width:2rem;height:2rem;font-weight:bold;cursor:pointer}
 .basket-note{font-size:.88rem;color:#334}
+.spam-warning{background:#fff3b0;border:3px solid #101838;box-shadow:4px 4px 0 rgba(16,24,56,.35);padding:.7rem .9rem;font-size:1rem;font-weight:700;color:#101838;margin:.8rem 0}
 .auth-tabs{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}
 .auth-tab{padding:.5rem .9rem;border:3px solid #101838;background:#eaf7ff;font-weight:bold;cursor:pointer;font-family:inherit}
 .auth-tab.active{background:#ffd83d}
@@ -1432,7 +1433,7 @@ body.drawer-open{overflow:hidden}
         vp.textContent = '✓ Email confirmed.';
         vbox.appendChild(vp);
       } else {
-        vp.textContent = 'Your email is not confirmed yet — check your inbox for our confirmation link (it does not stop you shopping). ';
+        vp.className = 'spam-warning'; vp.textContent = '⚠️ Your email is not confirmed yet — check your inbox AND your SPAM folder for our confirmation link (it does not stop you shopping). ';
         var resend = document.createElement('button');
         resend.type = 'button'; resend.className = 'auth-tab'; resend.textContent = 'Resend confirmation email';
         resend.addEventListener('click', function () {
@@ -1499,6 +1500,11 @@ body.drawer-open{overflow:hidden}
     h.textContent = 'Order ' + order.number + ' — £' + order.total;
     var p = document.createElement('p'); p.textContent = statusText(order);
     div.appendChild(h); div.appendChild(p);
+    if (order.status === 'proposta' || order.status === 'aprovado') {
+      var sw = document.createElement('p'); sw.className = 'spam-warning';
+      sw.textContent = '⚠️ IMPORTANT: The payment link is also sent by email — please also check your SPAM folder, our email sometimes lands there.';
+      div.appendChild(sw);
+    }
     if (order.payLink) {
       var a = document.createElement('a');
       a.className = 'btn btn-yellow'; a.href = order.payLink;
@@ -1574,7 +1580,7 @@ body.drawer-open{overflow:hidden}
     api('/forgot-password', { method: 'POST', body: JSON.stringify({ email: email }) })
       .then(function (data) {
         busy(el('forgotBtn'), false, 'Email me a reset link');
-        msg(data.message || 'If an account exists for that email, we have sent a link to set a new password.');
+        msg(data.message || 'If an account exists for that email, we have sent a link to set a new password. ⚠️ IMPORTANT: Please also check your SPAM folder — our email sometimes lands there.');
       }).catch(function () {
         busy(el('forgotBtn'), false, 'Email me a reset link');
         msg('We could not reach the shop just now. Please try again.');
@@ -1651,10 +1657,10 @@ body.drawer-open{overflow:hidden}
         el('forgotForm').hidden = true;
         el('authGate').hidden = true;
         el('checkEmailText').textContent = data.message ||
-          'We sent a verification link to your email.';
+          'We sent a verification link to your email. ⚠️ IMPORTANT: Please also check your SPAM folder — our email sometimes lands there.';
         el('checkEmailBox').hidden = false;
         el('rgPassword').value = '';
-        msg('Check your email to verify your account.');
+        msg('Check your email to verify your account. ⚠️ IMPORTANT: Please also check your SPAM folder — our email sometimes lands there.');
         el('checkEmailBox').scrollIntoView({ block: 'nearest' });
       } else { msg(data.error || 'We could not create your account. Please check your details and try again.'); }
     }).catch(function () {
