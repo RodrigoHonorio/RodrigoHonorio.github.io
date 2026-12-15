@@ -1662,6 +1662,12 @@ body.drawer-open{overflow:hidden}
         el('rgPassword').value = '';
         msg('Check your email to verify your account. ⚠️ IMPORTANT: Please also check your SPAM folder — our email sometimes lands there.');
         el('checkEmailBox').scrollIntoView({ block: 'nearest' });
+      } else if (data.code === 'email_exists') {
+        el('liEmail').value = email;
+        el('fpEmail').value = email;
+        showTab('Login');
+        msg(data.error || 'This email already has a 16 Bits account. Please sign in instead — or use "Forgot your password" if you don\'t remember it.');
+        el('liPassword').focus();
       } else { msg(data.error || 'We could not create your account. Please check your details and try again.'); }
     }).catch(function () {
       busy(el('registerBtn'), false, 'Create account');
