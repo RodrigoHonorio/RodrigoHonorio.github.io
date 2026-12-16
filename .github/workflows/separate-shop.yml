@@ -12,14 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Remove shop folder and host redirect
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('index.html')
-          s = p.read_text()
-          snippet = "<script>if(location.hostname.indexOf('16bits.shop')>-1){location.replace('/16-bits-shop/'+location.search+location.hash);}</script>\n"
-          assert snippet in s
-          p.write_text(s.replace(snippet, ''))
-          PY
+          sed -i "/location.hostname.indexOf('16bits.shop')/d" index.html
           git rm -r --quiet 16-bits-shop
           git rm --quiet .github/workflows/separate-shop.yml
           git config user.name 'github-actions[bot]'
